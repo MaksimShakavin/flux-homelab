@@ -59,12 +59,6 @@ spec:
           http:
             port: 3000
     persistence:
-      dshm:
-        type: emptyDir
-        medium: Memory
-        sizeLimit: 1Gi
-        globalMounts:
-          - path: /dev/shm
       ca-policy:
         type: configMap
         name: steel-browser-ca-policy
