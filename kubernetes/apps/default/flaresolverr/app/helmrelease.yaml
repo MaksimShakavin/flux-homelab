@@ -43,6 +43,13 @@ spec:
                 memory: 150Mi
               limits:
                 memory: 1Gi
+    persistence:
+      dev-shm:
+        type: emptyDir
+        medium: Memory
+        sizeLimit: 256Mi
+        globalMounts:
+          - path: /dev/shm
     service:
       app:
         ports:
