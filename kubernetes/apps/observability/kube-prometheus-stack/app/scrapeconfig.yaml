@@ -3,7 +3,7 @@
 apiVersion: monitoring.coreos.com/v1alpha1
 kind: ScrapeConfig
 metadata:
-  name: node-exporter
+  name: node-exporter-external
 spec:
   staticConfigs:
     - targets:
@@ -18,7 +18,7 @@ spec:
   relabelings:
     - action: replace
       targetLabel: job
-      replacement: node-exporter
+      replacement: node-exporter-external
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/scrapeconfig_v1alpha1.json
 apiVersion: monitoring.coreos.com/v1alpha1
