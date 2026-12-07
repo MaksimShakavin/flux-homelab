@@ -81,6 +81,16 @@ spec:
         enabled: true
         minReplicas: 1
         maxReplicas: 3
+      # Force one replica per node; the chart's soft anti-affinity let all 3 clump.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: authentik
+              app.kubernetes.io/instance: authentik
+              app.kubernetes.io/component: worker
       resources:
         requests:
           cpu: 200m
