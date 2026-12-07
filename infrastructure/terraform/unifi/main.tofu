@@ -18,7 +18,7 @@ terraform {
   required_providers {
     unifi = {
       source  = "ubiquiti-community/unifi"
-      version = "0.65.0"
+      version = "0.70.1"
     }
   }
 }
