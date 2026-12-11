@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: getarcaneapp/manager
-              tag: "v3.2.1"
+              tag: "v3.3.1"
             env:
               TZ: Europe/Warsaw
               # v3 requires the ARCANE_ prefix; legacy unprefixed names hard-stop startup
