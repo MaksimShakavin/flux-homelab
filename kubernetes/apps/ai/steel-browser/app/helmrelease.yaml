@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/steel-dev/steel-browser-api
-              tag: latest@sha256:033cd81d9be0654bbf14597f102f131604f9ab8f856818ecbd6750719002e801
+              tag: latest@sha256:8611271220544ef5c0822dc6da1362e260349cc822a37cb63628333d6aca740e
             env:
               # IP, not DNS: clients open this as a CDP socket and Chromium's
               # host guard rejects a hostname Host. Must match the pinned clusterIP.
