@@ -9,8 +9,6 @@ spec:
   imageName: ${POSTGRES_IMAGE:=ghcr.io/cloudnative-pg/postgresql:18-standard-trixie}
   primaryUpdateStrategy: unsupervised
   enableSuperuserAccess: true
-  minSyncReplicas: 1
-  maxSyncReplicas: 1
   resources:
     requests:
       memory: 256Mi
@@ -21,6 +19,11 @@ spec:
     topologyKey: kubernetes.io/hostname
     podAntiAffinityType: required
   postgresql:
+    synchronous:
+      method: any
+      number: 1
+      # "required" would block writes whenever two of the three instances are unavailable
+      dataDurability: preferred
     parameters:
       max_connections: "500"
       max_wal_size: "5GB"
