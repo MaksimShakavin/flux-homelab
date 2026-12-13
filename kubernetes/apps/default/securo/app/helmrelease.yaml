@@ -6,6 +6,8 @@ metadata:
   name: &app securo
 spec:
   interval: 1h
+  # the backend's single-replica PVC handoff plus the 01-migrate run outlasts the 5m default
+  timeout: 20m
   chartRef:
     kind: OCIRepository
     name: securo
