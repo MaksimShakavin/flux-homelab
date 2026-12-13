@@ -78,9 +78,7 @@ spec:
         enabled: false
     worker:
       autoscaling:
-        enabled: true
-        minReplicas: 1
-        maxReplicas: 3
+        enabled: false
       # Force one replica per node; the chart's soft anti-affinity let all 3 clump.
       topologySpreadConstraints:
         - maxSkew: 1
