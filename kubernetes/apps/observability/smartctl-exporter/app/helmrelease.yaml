@@ -11,6 +11,12 @@ spec:
   interval: 1h
   values:
     fullnameOverride: *app
+    # pinned to the physical disks; autodiscovery caches attached Longhorn
+    # volumes and then errors every poll once they detach
+    config:
+      devices:
+        - /dev/sda
+        - /dev/sdb
     serviceMonitor:
       enabled: true
     prometheusRules:
