@@ -16,6 +16,8 @@ spec:
       deploymentStrategy:
         type: RollingUpdate
       env:
+        - name: AUTHENTIK_WEB__BASE_URL
+          value: https://sso.exelent.click
         - name: AUTHENTIK_POSTGRESQL__NAME
           value: *app
         - name: AUTHENTIK_POSTGRESQL__HOST
