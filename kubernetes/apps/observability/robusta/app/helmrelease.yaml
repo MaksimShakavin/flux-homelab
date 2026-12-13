@@ -27,7 +27,7 @@ spec:
             name: robusta-telegram-secret
       resources:
         requests:
-          cpu: 100m
+          cpu: 35m
         limits:
           memory: 1Gi
     kubewatch:
@@ -76,6 +76,6 @@ spec:
           enabled: false
       resources:
         requests:
-          cpu: 100m
+          cpu: 20m
         limits:
           memory: 2Gi

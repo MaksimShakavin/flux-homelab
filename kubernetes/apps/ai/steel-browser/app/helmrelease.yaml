@@ -43,7 +43,7 @@ spec:
               readOnlyRootFilesystem: false
             resources:
               requests:
-                cpu: 75m
+                cpu: 15m
                 memory: 1Gi
               limits:
                 memory: 3Gi

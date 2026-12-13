@@ -73,7 +73,7 @@ spec:
               capabilities: { drop: [ "ALL" ] }
             resources:
               requests:
-                cpu: 100m
+                cpu: 15m
                 memory: 250Mi
               limits:
                 memory: 2Gi
@@ -119,7 +119,7 @@ spec:
               claims:
                 - name: gpu
               requests:
-                cpu: 100m
+                cpu: 150m
                 memory: 250Mi
               limits:
                 memory: 2500Mi
@@ -146,7 +146,7 @@ spec:
               MACHINE_LEARNING_MODEL_REVISION: v2
             resources:
               requests:
-                cpu: 100m
+                cpu: 15m
                 memory: 250Mi
               limits:
                 memory: 4000Mi

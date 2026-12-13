@@ -38,7 +38,7 @@ spec:
         enabled: false
       resources:
         requests:
-          cpu: 200m
+          cpu: 60m
           memory: 512Mi
         limits:
           memory: 1Gi
