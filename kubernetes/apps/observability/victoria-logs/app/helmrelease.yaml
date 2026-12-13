@@ -17,6 +17,14 @@ spec:
         storageClassName: longhorn
         size: 20Gi
       retentionPeriod: 14d
+      # the limit also bounds VL's cache auto-tuning, which otherwise sizes
+      # itself off total node memory
+      resources:
+        requests:
+          cpu: 50m
+          memory: 512Mi
+        limits:
+          memory: 3Gi
       route:
         enabled: true
         hostnames:
