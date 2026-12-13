@@ -1,0 +1,27 @@
+---
+# kubewatch exposes no log level (no flag, no env, never calls logrus.SetLevel), so
+# its per-Event line can only be dropped here.
+# zz- prefix sorts after the chart's "kubernetes" filter, so container_name exists.
+apiVersion: fluentbit.fluent.io/v1alpha2
+kind: ClusterFilter
+metadata:
+  name: zz-robusta-forwarder-drop-noise
+  labels:
+    fluentbit.fluent.io/enabled: "true"
+spec:
+  match: kube.*
+  filters:
+    - lua:
+        call: drop_kubewatch_noise
+        protectedMode: true
+        code: |
+          function drop_kubewatch_noise(tag, ts, record)
+            local k = record["kubernetes"]
+            if k == nil or k["container_name"] ~= "kubewatch" then return 0, ts, record end
+            --[[ match both forms; ordering against the logfmt parse isn't guaranteed ]]
+            local m = record["msg"]
+            if m ~= nil and string.match(m, "^Processing %a+ to Event:") then return -1, ts, record end
+            local line = record["log"]
+            if line ~= nil and string.match(line, 'msg="Processing %a+ to Event:') then return -1, ts, record end
+            return 0, ts, record
+          end
