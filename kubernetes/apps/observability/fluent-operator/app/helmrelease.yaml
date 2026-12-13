@@ -25,12 +25,22 @@ spec:
       logLevel: warning
       serviceMonitor:
         enable: true
+      # memory limit must clear the 100MB memBufLimit with headroom, else OOMKill
+      # whenever the buffer fills under output backpressure
+      resources:
+        requests:
+          cpu: 80m
+          memory: 64Mi
+        limits:
+          memory: 512Mi
       input:
         tail:
           # Reassemble container log lines that containerd split into partial
           # (logtag P) chunks; without this, long lines (e.g. base64 certs) arrive
           # fragmented and parse into garbage.
           multilineParser: cri
+          # self-ingesting our own backpressure warnings amplifies the backlog
+          excludePath: /var/log/containers/fluent-bit-*.log
         systemd:
           enable: false
       filter:
