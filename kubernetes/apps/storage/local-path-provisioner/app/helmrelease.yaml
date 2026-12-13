@@ -57,6 +57,9 @@ spec:
         image:
           registry: ghcr.io/democratic-csi/democratic-csi
           tag: v1.9.3
+        # only reaches the winston logger; the `executing ... command:` lines are
+        # console.log and are dropped in fluentbit-drop-noise.yaml instead
+        logLevel: warn
         resources:
           requests:
             cpu: 50m
