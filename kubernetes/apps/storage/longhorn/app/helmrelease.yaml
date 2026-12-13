@@ -21,8 +21,7 @@ spec:
       createDefaultDiskLabeledNodes: true
       storageOverProvisioningPercentage: 100
       storageMinimalAvailablePercentage: 1
-      guaranteedEngineManagerCPU: 20
-      guaranteedReplicaManagerCPU: 20
+      guaranteedInstanceManagerCPU: 12
       engineImagePodLivenessProbeTimeout: 15
       engineImagePodLivenessProbeFailureThreshold: 5
       instanceManagerPodLivenessProbeTimeout: 30
