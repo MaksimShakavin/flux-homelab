@@ -2,40 +2,35 @@
 - name: Update Synology exelent.click TLS certificate from 1Password
   hosts:
     - synology
-  # Writing into the DSM cert store and reloading services needs root.
   become: true
   gather_facts: false
   any_errors_fatal: true
 
   vars:
     op_vault: homelab
-    # _archive folder for the "exelent.click" cert (ReverseProxy vhosts +
-    # nas.exelent.click), not the DSM default cert — only this folder is touched.
+    # zA0KRW is the "exelent.click" cert (ReverseProxy vhosts + nas), not the DSM default.
     cert_dir: /usr/syno/etc/certificate/_archive/zA0KRW
-    # DSM ships Python 3.8, but ansible-core needs 3.9+ on the target. Bootstrap a
-    # self-contained standalone Python over raw SSH, use it, then remove it.
+    # DSM ships Python 3.8; ansible-core needs 3.9+ on the target.
     py_release: "20260901"
     py_version: "3.11.16"
     py_dir: /volume1/docker/.ansible-python
     py_bin: /volume1/docker/.ansible-python/python/bin/python3
 
   handlers:
-    # Only fires when a cert file actually changed. --gen-all regenerates the
-    # nginx cert config from _archive; --deploy-hup reloads nginx so the new
-    # cert is served.
     - name: Regenerate certificate config
       ansible.builtin.command: /usr/syno/bin/synow3tool --gen-all
       changed_when: true
       notify: Reload nginx
 
+    # synow3tool --deploy-hup reports success without respawning the workers,
+    # leaving the old cert served from memory.
     - name: Reload nginx
-      ansible.builtin.command: /usr/syno/bin/synow3tool --deploy-hup
+      ansible.builtin.command: /usr/bin/nginx -s reload
       changed_when: true
 
   tasks:
-    # ansible_user can't come from a 1Password lookup in the inventory (resolved
-    # at parse time). These delegate_to: localhost tasks run before any SSH
-    # connection and set ansible_user/password first.
+    # Inventory lookups resolve at parse time, so ansible_user/password must be
+    # set as facts before the first SSH connection.
     - name: Get Synology admin username from 1Password
       onepassword.connect.field_info:
         token: "{{ sops.OP_CONNECT_TOKEN }}"
@@ -109,7 +104,6 @@
         fail_msg: "Decoded 1Password fields are not valid PEM — aborting before touching the cert store."
       no_log: true
 
-    # --- Bootstrap a target Python (raw = no target Python required) ---------
     - name: Bootstrap standalone Python for Ansible
       ansible.builtin.raw: |
         set -e
@@ -128,10 +122,7 @@
       ansible.builtin.set_fact:
         ansible_python_interpreter: "{{ py_bin }}"
 
-    # --- Write the cert into the _archive folder -----------------------------
-    # tls.crt already contains the full chain (cert.pem and fullchain.pem are
-    # byte-identical on this box), so it is written to both. Modes/owner match
-    # the existing files: 0400 root:root.
+    # tls.crt is already a full chain, so cert.pem and fullchain.pem are identical.
     - name: Write cert.pem
       ansible.builtin.copy:
         content: "{{ tls_crt }}"
@@ -165,7 +156,10 @@
       no_log: true
       notify: Regenerate certificate config
 
-    # --- Tear down the bootstrapped Python -----------------------------------
+    # Handlers need the interpreter removed by the next task.
+    - name: Run handlers before removing the interpreter they need
+      ansible.builtin.meta: flush_handlers
+
     - name: Remove the bootstrapped Python
       ansible.builtin.raw: rm -rf "{{ py_dir }}"
       changed_when: true
