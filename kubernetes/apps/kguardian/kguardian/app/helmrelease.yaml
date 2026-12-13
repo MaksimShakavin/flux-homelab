@@ -13,6 +13,9 @@ spec:
     # Privileged eBPF agent; same class as Cilium.
     controller:
       excludedNamespaces: [kguardian, kube-system]
+      resources:
+        requests:
+          cpu: 40m
     broker:
       resources:
         limits:
@@ -43,5 +46,16 @@ spec:
           allowUnauthenticated: true
     llmBridge:
       replicaCount: 1
+      resources:
+        requests:
+          cpu: 25m
+    frontend:
+      resources:
+        requests:
+          cpu: 15m
+    evaluator:
+      resources:
+        requests:
+          cpu: 15m
     telemetry:
       enabled: false
