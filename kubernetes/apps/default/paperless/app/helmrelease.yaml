@@ -6,6 +6,8 @@ metadata:
   name: paperless
 spec:
   interval: 1h
+  # 3.6.0 rebuilds the Tantivy search index on first boot, which outlasts the 5m default
+  timeout: 20m
   chartRef:
     kind: OCIRepository
     name: paperless
