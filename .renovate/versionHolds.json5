@@ -1,0 +1,11 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  packageRules: [
+    {
+      description: "Hold Gotenberg on 8.x: Paperless pins gotenberg-client~=1.0, which has no Gotenberg 9 support (every /forms/pdfengines route 404s, every post-processing field 400s)",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["gotenberg/gotenberg"],
+      allowedVersions: "<9",
+    },
+  ],
+}

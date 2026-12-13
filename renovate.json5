@@ -14,6 +14,7 @@
     "github>MaksimShakavin/flux-homelab//.renovate/groups.json5",
     "github>MaksimShakavin/flux-homelab//.renovate/labels.json5",
     "github>MaksimShakavin/flux-homelab//.renovate/conventionalCommits.json5",
+    "github>MaksimShakavin/flux-homelab//.renovate/versionHolds.json5",
     ":automergeBranch",
     ":disableRateLimiting",
     ":dependencyDashboard",
