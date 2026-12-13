@@ -1,6 +1,6 @@
 ---
 # kubewatch exposes no log level (no flag, no env, never calls logrus.SetLevel), so
-# its per-Event line can only be dropped here.
+# its per-object bookkeeping can only be dropped here; it emits nothing else at info.
 # zz- prefix sorts after the chart's "kubernetes" filter, so container_name exists.
 apiVersion: fluentbit.fluent.io/v1alpha2
 kind: ClusterFilter
@@ -20,8 +20,11 @@ spec:
             if k == nil or k["container_name"] ~= "kubewatch" then return 0, ts, record end
             --[[ match both forms; ordering against the logfmt parse isn't guaranteed ]]
             local m = record["msg"]
-            if m ~= nil and string.match(m, "^Processing %a+ to Event:") then return -1, ts, record end
-            local line = record["log"]
-            if line ~= nil and string.match(line, 'msg="Processing %a+ to Event:') then return -1, ts, record end
+            if m == nil then
+              m = string.match(record["log"] or "", 'msg="(.-)"')
+            end
+            if m == nil then return 0, ts, record end
+            if string.match(m, "^Processing %a+ to %a+:") then return -1, ts, record end
+            if string.match(m, "^Message successfully sent to ") then return -1, ts, record end
             return 0, ts, record
           end
