@@ -1,0 +1,24 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/autoscaling/horizontalpodautoscaler_v2.json
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: authentik-worker
+spec:
+  minReplicas: 1
+  maxReplicas: 3
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: authentik-worker
+  metrics:
+    - type: External
+      external:
+        metric:
+          name: authentik_tasks_queued
+          selector:
+            matchLabels:
+              service: authentik-server-metrics
+        target:
+          type: AverageValue
+          averageValue: "20"

@@ -21,3 +21,9 @@ spec:
           name:
             as: probe_success
           metricsQuery: max_over_time(<<.Series>>{<<.LabelMatchers>>}[1m])
+        - seriesQuery: '{__name__="authentik_tasks_queued"}'
+          resources:
+            namespaced: false
+          name:
+            as: authentik_tasks_queued
+          metricsQuery: sum(max by (queue_name, actor_name) (<<.Series>>{<<.LabelMatchers>>}))

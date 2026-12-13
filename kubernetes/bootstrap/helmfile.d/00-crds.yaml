@@ -25,11 +25,6 @@ releases:
     chart: oci://ghcr.io/grafana/helm-charts/grafana-operator
     version: 5.26.0
 
-  - name: keda
-    namespace: observability
-    chart: oci://ghcr.io/home-operations/charts-mirror/keda
-    version: 2.21.1
-
   - name: kopiur
     namespace: storage
     chart: oci://ghcr.io/home-operations/charts/kopiur
