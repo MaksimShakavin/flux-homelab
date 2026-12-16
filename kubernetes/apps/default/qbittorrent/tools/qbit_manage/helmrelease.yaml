@@ -27,7 +27,7 @@ spec:
           copy-config-secret:
             image:
               repository: docker.io/library/alpine
-              tag: 3.25.0
+              tag: 3.25.1
             command:
               - "sh"
               - "-c"
