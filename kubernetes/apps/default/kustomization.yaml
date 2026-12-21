@@ -38,4 +38,5 @@ resources:
   - ./homebox/ks.yaml
   - ./homebox-companion/ks.yaml
   - ./vikunja/ks.yaml
+  - ./wrapped/ks.yaml
 #  - ./valheim/ks.yaml

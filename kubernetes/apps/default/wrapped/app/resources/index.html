@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Год великой пересадки — Selfhosting Wrapped 2026</title>
+<meta name="description" content="Год домашней лаборатории как теплица: 1 780 изменений, 10 баз за три дня, 90 701 фото, 449 часов кино и 2 109 раздач.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Год великой пересадки — Selfhosting Wrapped 2026">
+<meta property="og:description" content="Год домашней лаборатории как теплица: 1 780 изменений, 10 баз за три дня, 90 701 фото, 449 часов кино и 2 109 раздач.">
+<meta property="og:url" content="https://wrapped.exelent.click/">
+<meta property="og:image" content="https://wrapped.exelent.click/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Год великой пересадки — Selfhosting Wrapped 2026">
+<meta name="twitter:description" content="Год домашней лаборатории в 15 сценах.">
+<meta name="twitter:image" content="https://wrapped.exelent.click/og.png">
+<meta name="theme-color" content="#0f3d2e">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0f3d2e;color:#fffaf0;
+  font-family:ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overscroll-behavior:none;touch-action:pan-y}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+#space{position:fixed;inset:0;width:100%;height:100%;display:block}
+#deck{position:fixed;inset:0 0 64px 0}
+.scene{position:absolute;inset:0;display:none;opacity:0;transition:opacity .22s;
+  padding:clamp(18px,4vh,56px) clamp(18px,5vw,90px);gap:clamp(14px,3.5vw,64px);
+  align-items:center;justify-content:center}
+.scene.on{display:flex}
+.scene.in{opacity:1;transition:opacity .45s}
+.scene.flip{flex-direction:row-reverse}
+.txt{flex:1 1 44%;max-width:min(900px,max(640px,42vw));min-width:0;text-shadow:0 2px 18px var(--bg),0 0 5px var(--bg)}
+.viz{flex:1 1 56%;min-width:0;max-width:min(1040px,max(760px,46vw));display:flex;flex-direction:column;justify-content:center;align-self:stretch}
+.kick{font-size:clamp(13px,1.25vw,17px);letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--a);margin-bottom:.9em}
+h1,h2{font-weight:900;line-height:.98;letter-spacing:-.025em;font-size:clamp(34px,5.6vw,124px);text-wrap:balance;overflow-wrap:break-word}
+h1 em,h2 em{font-style:normal;color:var(--a)}
+p.lead{font-size:clamp(17px,1.75vw,34px);line-height:1.38;margin-top:1em;font-weight:500;max-width:34em}
+p.note{font-size:clamp(13px,1.05vw,20px);line-height:1.4;color:#ffffffd0;margin-top:1.1em;max-width:44em}
+.rise{opacity:0;transform:translateY(22px);transition:opacity .6s var(--d,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.scene.in .rise{opacity:1;transform:none}
+.big{font-size:clamp(64px,13.5vw,220px);font-weight:900;line-height:.86;letter-spacing:-.045em;color:var(--a);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{font-size:clamp(26px,3.6vw,56px);margin-top:.22em}
+#harvest .big{font-size:clamp(56px,9vw,170px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.1em}
+.chip{border:2px solid var(--a);border-radius:999px;padding:.34em .85em;font-weight:800;font-size:clamp(14px,1.3vw,22px);background:#00000040;white-space:nowrap}
+.chip b{color:var(--a)}
+/* charts */
+.chart{width:100%}
+.tog{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tog button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #ffffff66;font-weight:800;font-size:clamp(16px,1.05vw,21px);background:#00000040}
+.tog button[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#14241c}
+.read{font-size:clamp(18px,2vw,38px);font-weight:900;min-height:1.3em;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.read span{color:var(--a)}
+.bars{display:flex;align-items:flex-end;gap:clamp(2px,.6vw,8px);height:clamp(150px,34vh,340px);border-bottom:3px solid #fffaf0aa;cursor:crosshair;touch-action:none;border-radius:4px}
+.bar{flex:1;height:100%;display:flex;align-items:flex-end;position:relative}
+.bar i{display:block;width:100%;height:0;background:var(--a);opacity:.5;border-radius:12px 12px 0 0;transition:height .75s cubic-bezier(.2,.8,.2,1) var(--dl,0s),opacity .15s}
+.scene.in .bar i{height:var(--h)}
+.bar.sel i{opacity:1}
+.bar.zero i{min-height:3px;opacity:.35}
+.xl{display:flex;gap:clamp(2px,.6vw,8px);margin-top:6px;font-size:clamp(13px,.95vw,18px);color:#ffffffd0;font-weight:700}
+.xl span{flex:1;text-align:center;white-space:nowrap;min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg{display:block;width:100%;height:auto;max-height:62vh;overflow:visible}
+svg text{font-family:inherit;font-weight:800;fill:#fffaf0}
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,16px)}
+.tiles.t3{grid-template-columns:1fr 1fr 1fr}
+.tile{border-radius:22px;padding:clamp(12px,1.8vw,24px);background:#0000003d;border:2px solid #ffffff2e}
+.tile b{display:block;font-size:clamp(34px,5vw,100px);font-weight:900;line-height:1;color:var(--a);font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+.t3 .tile b{font-size:clamp(30px,3.6vw,72px)}
+.tile span{display:block;font-size:clamp(14px,1.25vw,24px);font-weight:700;margin-top:.35em;line-height:1.25}
+/* sprouting dots / vine */
+.cs{opacity:0;transition:opacity .5s var(--dl,0s)}
+.scene.in .cs{opacity:1}
+.cl{stroke:var(--a);stroke-width:2.5;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s linear var(--dl,0s)}
+.scene.in .cl{stroke-dashoffset:0}
+/* clock flower */
+.spoke{stroke:var(--a);stroke-width:11;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1) var(--dl,0s);opacity:.6}
+.spoke.pk{opacity:1;stroke:#fffaf0}
+.scene.in .spoke{stroke-dashoffset:0}
+/* timeline */
+.tl{position:relative;width:100%}
+.tl .row{display:grid;grid-template-columns:clamp(118px,15vw,210px) 1fr;align-items:center;gap:10px;height:clamp(30px,5.4vh,46px)}
+.tl .nm{font-size:clamp(13px,1.1vw,21px);font-weight:800;text-align:right;line-height:1.05}
+.tl .tr{position:relative;height:78%;background:#00000030;border-radius:10px}
+.tl .seg{position:absolute;top:22%;bottom:22%;border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--dl,0s)}
+.scene.in .tl .seg{transform:none}
+.tl .old{background:#c9bfae;top:54%;bottom:10%}.tl .new{background:var(--a);top:10%;bottom:54%}
+.tl .ax{display:grid;grid-template-columns:clamp(118px,15vw,210px) 1fr;gap:10px;font-size:13px;color:#ffffffd0;font-weight:700;margin-top:4px}
+.tl .ax div{display:flex;justify-content:space-between}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:clamp(13px,.95vw,18px);font-weight:700;color:#ffffffd0;margin-top:10px}
+.leg i{display:inline-block;width:14px;height:10px;border-radius:9px;margin-right:5px}
+/* segmented bars */
+.segs{display:grid;gap:clamp(14px,3vh,30px)}
+.segs h3{font-size:clamp(15px,1.3vw,24px);font-weight:800;margin-bottom:6px}
+.sb{display:flex;height:clamp(30px,5vh,52px);border-radius:999px;overflow:hidden;background:#00000040;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1) var(--dl,.2s)}
+.scene.in .sb{width:100%}
+.sb i{display:block;height:100%}
+.sl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:clamp(13px,1.05vw,20px);font-weight:700;margin-top:6px}
+.sl i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}
+/* compost */
+.grave{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1vw,14px);align-items:end}
+.gv{text-align:center;font-weight:800;font-size:clamp(13px,1.05vw,19px);line-height:1.2}
+.gv svg{max-height:22vh;margin-bottom:6px}
+.gv b{display:block;color:var(--a);font-size:clamp(17px,1.7vw,32px);font-weight:900;margin:.15em 0;white-space:nowrap}
+.gv small{display:block;color:#ffffffc8;font-weight:700;font-size:13px}
+.droop{transform-origin:50% 100%;transform-box:fill-box;transition:transform 1.3s cubic-bezier(.5,0,.3,1) var(--dl,.5s)}
+.scene.in .droop{transform:rotate(var(--r,62deg))}
+/* cover & final */
+#cover,#final{justify-content:flex-start}
+#cover .txt{max-width:min(700px,48vw)}#final .txt{max-width:min(680px,46vw)}
+#cover h1{font-size:clamp(46px,7.6vw,140px)}
+#cover h1 span{display:block}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--a);color:#14241c;font-weight:900;font-size:17px;margin-top:1.2em}
+.cred{font-size:clamp(13px,.95vw,18px);line-height:1.45;color:#ffffffd0;margin-top:1.2em;max-width:44em}
+/* nav */
+#nav{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:6px;padding:0 max(10px,env(safe-area-inset-left));background:linear-gradient(#0000,#00000073 60%)}
+#nav button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:900;background:#00000066;border:2px solid #ffffff4d;flex:none}
+#nav button[aria-pressed=true]{background:#fffaf0;color:#14241c}
+#nav button:disabled{opacity:.35;cursor:default}
+#cnt{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;min-width:3.6em;text-align:center;flex:none}
+#prog{flex:1;height:6px;border-radius:9px;background:#ffffff33;overflow:hidden;min-width:20px}
+#prog i{display:block;height:100%;width:0;background:#fffaf0;border-radius:9px;transition:width .4s}
+#map{position:fixed;inset:0;background:#0b2a20f5;display:none;z-index:5;padding:20px;overflow:auto;overscroll-behavior:contain}
+#map.open{display:block}
+#map h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#c8f560;margin:18px 0 6px}
+#map ol{list-style:none;max-width:720px;margin:0 auto}
+#map li button{width:100%;text-align:left;min-height:46px;padding:8px 12px;border-radius:12px;font-size:18px;font-weight:800}
+#map li button:hover,#map li button[aria-current=true]{background:#ffffff1f}
+#map li button small{color:#ffffffc0;font-weight:700;margin-right:.7em;font-variant-numeric:tabular-nums}
+#mapx{position:sticky;top:0;margin-left:auto;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#00000066;border:2px solid #ffffff4d;font-size:18px;font-weight:900}
+body.og #nav{display:none}body.og #deck{bottom:0}
+body.calm *,body.calm *::before,body.calm *::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
+@media (max-aspect-ratio:1/1){
+  .scene,.scene.flip{flex-direction:column;justify-content:safe center;gap:12px;padding:14px 18px 4px}
+  .txt,.viz{flex:0 0 auto;max-width:none;width:100%;align-self:auto}
+  h1,h2{font-size:clamp(31px,9.2vw,60px)}
+  #cover h1{font-size:clamp(44px,13.5vw,96px)}
+  #cover,#final{justify-content:flex-start;padding-top:7vh}
+  #cover .txt,#final .txt{max-width:none}
+  p.lead{font-size:17px;margin-top:.7em;line-height:1.33}
+  p.note{margin-top:.7em;font-size:13px}
+  .bars{height:clamp(110px,22vh,220px)}
+  svg{max-height:32vh}
+  .big{font-size:clamp(60px,19vw,150px)}
+  .sub{font-size:26px}
+  .kick{margin-bottom:.6em}
+  .tiles.t3{grid-template-columns:1fr 1fr}
+  .tile{padding:10px 12px;border-radius:16px}
+  #torrents .bars{height:15vh}.chip{font-size:13px}.chips{margin-top:.7em;gap:6px}
+  .tog button{min-height:40px;font-size:15px;padding:0 13px}
+  .read{font-size:17px;margin-bottom:5px}.tog{margin-bottom:6px}
+  .grave{grid-template-columns:repeat(3,1fr);gap:10px 6px}.gv svg{max-height:10vh}.gv{font-size:13px}.gv b{font-size:17px}
+  #harvest .big{font-size:clamp(56px,17vw,120px)}
+}
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+  h1,h2{font-size:clamp(26px,4.4vw,48px)}p.lead{font-size:16px}.bars{height:120px}svg{max-height:50vh}
+  .tile b{font-size:28px}.tile{padding:8px 12px}.gv svg{max-height:16vh}.big{font-size:64px}.sub{font-size:22px}
+}
+</style>
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas>
+
+<main id="deck">
+
+<section class="scene" id="cover" data-dur="7" data-title="Год великой пересадки" style="--a:#ffd84d;--bg:#0f3d2e">
+  <div class="txt">
+    <p class="kick rise">Selfhosting Wrapped · 1 января — 21 декабря 2026</p>
+    <h1><span class="rise" style="--d:.15s">Год</span><span class="rise" style="--d:.55s"><em>великой</em> пересадки</span></h1>
+    <p class="lead rise" style="--d:1s">Домашняя лаборатория как теплица: три грядки, один NAS и слишком много ростков, посаженных после десяти вечера.</p>
+  </div>
+</section>
+
+<section class="scene flip" id="scale" data-dur="10" data-title="Три грядки, 247 подов" style="--a:#ffb3d9;--bg:#7a2048">
+  <div class="txt">
+    <p class="kick rise">Масштаб · снимок на 21 декабря</p>
+    <h2 class="rise" style="--d:.1s">Три грядки, <em>247</em> подов</h2>
+    <p class="lead rise" style="--d:.3s">Вся теплица — три виртуальные машины на 12 ядрах и 85 ГиБ памяти. За год приложений стало 88, а было 54.</p>
+  </div>
+  <div class="viz">
+    <svg viewBox="0 0 420 190" role="img" aria-label="Три куста на трёх узлах кластера, в кронах 247 точек-подов" id="bushes"></svg>
+    <div class="tiles">
+      <div class="tile rise" style="--d:.35s"><b data-n="247">247</b><span>подов работает</span></div>
+      <div class="tile rise" style="--d:.45s"><b data-n="88">88</b><span>приложений в Git</span></div>
+      <div class="tile rise" style="--d:.55s"><b data-n="106">106</b><span>томов с данными</span></div>
+      <div class="tile rise" style="--d:.65s"><b data-n="141">141</b><span>разных образов контейнеров</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="harvest" data-dur="12" data-title="Урожай: 90 701 фото" style="--a:#ffe08a;--bg:#9c3a22">
+  <div class="txt">
+    <p class="kick rise">Урожай · снимок на 21 декабря</p>
+    <div class="big rise" style="--d:.1s"><span data-n="90701">90 701</span></div>
+    <h2 class="rise sub" style="--d:.2s">фото и видео в семейном архиве</h2>
+    <p class="lead rise" style="--d:.35s">Ради этого всё и растёт. Рядом на полках — кино, документы и список дел. Самый скромный урожай — рецепты: одиннадцать штук.</p>
+  </div>
+  <div class="viz">
+    <div class="tiles t3">
+      <div class="tile rise" style="--d:.3s"><b data-n="311">311</b><span>фильмов · 133 добавлены в 2026-м</span></div>
+      <div class="tile rise" style="--d:.38s"><b data-n="102">102</b><span>сериала · 1 627 серий</span></div>
+      <div class="tile rise" style="--d:.46s"><b data-n="9.6" data-dec="1" data-suf=" ТБ">9,6 ТБ</b><span>весит кино с сериалами</span></div>
+      <div class="tile rise" style="--d:.54s"><b data-n="124">124</b><span>документа · 461 страница</span></div>
+      <div class="tile rise" style="--d:.62s"><b data-n="339">339</b><span>задач · 190 закрыто</span></div>
+      <div class="tile rise" style="--d:.7s"><b data-n="11">11</b><span>рецептов</span></div>
+    </div>
+    <p class="note">Подсчёт строк в базах приложений 21 декабря. Только количества — содержимое не читалось.</p>
+  </div>
+</section>
+
+<section class="scene flip" id="watched" data-dur="13" data-title="449 часов у экрана" style="--a:#9fe8ff;--bg:#1f3fae">
+  <div class="txt">
+    <p class="kick rise">Урожай · что смотрели</p>
+    <h2 class="rise" style="--d:.1s"><em data-n="449">449</em> часов у экрана</h2>
+    <p class="lead rise" style="--d:.3s">Почти девятнадцать суток кино и сериалов на двоих. В феврале — по 3,7 часа в день. В августе — те же 3,7 часа, только за весь месяц.</p>
+    <div class="chips rise" style="--d:.5s"><span class="chip"><b>68</b> фильмов</span><span class="chip"><b>34</b> сериала</span><span class="chip">рекорд — <b>15 марта, 11,2 ч</b></span><span class="chip">любимый день — <b>воскресенье</b></span></div>
+  </div>
+  <div class="viz"><div class="chart" id="c-watch"></div>
+    <p class="note">Часы воспроизведения без пауз, 1.01–21.12.2026, из статистики медиасервера. Декабрь — по 21-е.</p></div>
+</section>
+
+<section class="scene" id="commits" data-dur="13" data-title="1 780 изменений за год" style="--a:#c8f560;--bg:#0f3d2e">
+  <div class="txt">
+    <p class="kick rise">Год в коммитах</p>
+    <h2 class="rise" style="--d:.1s"><em data-n="1780">1 780</em> изменений за год</h2>
+    <p class="lead rise" style="--d:.3s">55 % из них сделал Renovate — бот, который приносит обновления. В феврале, мае и августе я не закоммитил ничего: теплица поливала себя сама.</p>
+    <p class="note rise" style="--d:.5s">Коммиты в Git за 1.01–21.12.2026: Renovate 983, я 797 (включая 308 слияний). Декабрь — по 21-е.</p>
+  </div>
+  <div class="viz"><div class="chart" id="c-commits"></div></div>
+</section>
+
+<section class="scene flip" id="clock" data-dur="11" data-title="Ночной цветок" style="--a:#d9c2ff;--bg:#3b1f6e">
+  <div class="txt">
+    <p class="kick rise">Год в коммитах</p>
+    <h2 class="rise" style="--d:.1s">Цветок распускается в <em>22:00</em></h2>
+    <p class="lead rise" style="--d:.3s">131 из 797 моих коммитов сделан между десятью и одиннадцатью вечера. Ещё 125 — после полуночи. С трёх до восьми утра — ни одного лепестка.</p>
+    <p class="note rise" style="--d:.5s">Длина лепестка — число моих коммитов в этот час суток за год. Всего я садился за лабу 64 дня из 355.</p>
+  </div>
+  <div class="viz">
+    <svg viewBox="0 0 320 320" id="clockv" role="img" aria-label="Цветок-циферблат: лепестки по часам суток, самый длинный в 22 часа — 131 коммит; с 3 до 8 утра пусто"></svg>
+  </div>
+</section>
+
+<section class="scene flip" id="renovate" data-dur="13" data-title="Renovate принёс, ревьюер проверил" style="--a:#8ff0dd;--bg:#0b5563">
+  <div class="txt">
+    <p class="kick rise">Садовник и контролёр</p>
+    <h2 class="rise" style="--d:.1s">Renovate принёс <em data-n="983">983</em> обновления</h2>
+    <p class="lead rise" style="--d:.3s">С 4 ноября каждое сначала читает ИИ-ревьюер и ставит оценку риска. Через него прошло 306 запросов; в пятнадцати он нашёл к чему придраться — 63 замечания.</p>
+    <p class="note rise" style="--d:.5s">983 — коммиты Renovate за год. Остальное — из базы ревьюера на 21 декабря: 554 завершённые проверки, 552 с оценкой риска.</p>
+  </div>
+  <div class="viz">
+    <div class="segs" role="img" aria-label="Из 306 запросов Renovate принято 240, отклонено 20, ждут 46. Оценки риска в 552 проверках: низкий 177, средний 302, высокий 72, критический 1">
+      <div><h3>Судьба 306 запросов</h3><div class="sb"><i style="width:78.4%;background:#8ff0dd"></i><i style="width:6.6%;background:#ff8a7a"></i><i style="width:15%;background:#ffffff8c"></i></div>
+        <div class="sl"><span><i style="background:#8ff0dd"></i>принято — 240</span><span><i style="background:#ff8a7a"></i>отклонено — 20</span><span><i style="background:#ffffff8c"></i>ждут — 46</span></div></div>
+      <div><h3>Какой риск видел ревьюер · 552 проверки</h3><div class="sb" style="--dl:.5s"><i style="width:32.1%;background:#c8f560"></i><i style="width:54.7%;background:#ffd84d"></i><i style="width:13%;background:#ff9a62"></i><i style="width:.4%;background:#ff4f6d;min-width:5px"></i></div>
+        <div class="sl"><span><i style="background:#c8f560"></i>низкий — 177</span><span><i style="background:#ffd84d"></i>средний — 302</span><span><i style="background:#ff9a62"></i>высокий — 72</span><span><i style="background:#ff4f6d"></i>критический — 1</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="timeline" data-dur="13" data-title="Было 54, стало 88" style="--a:#c8f560;--bg:#14442f">
+  <div class="txt">
+    <p class="kick rise">Смена состава</p>
+    <h2 class="rise" style="--d:.1s">Было <em>54</em>, стало <em>88</em></h2>
+    <p class="lead rise" style="--d:.3s">44 новых ростка, 10 выкорчеванных. Почти у каждой замены есть неделя, когда старое и новое растут рядом — на случай, если новое не приживётся.</p>
+  </div>
+  <div class="viz">
+    <div class="tl" id="tl" role="img" aria-label="Шкала жизни за 2026 год: замены систем логов, бэкапов, баз данных, заявок на кино и панели контейнеров; ИИ-сервисы появились с конца сентября, датчики двух домов — с ноября"></div>
+    <div class="leg"><span><i style="background:#c9bfae"></i>старое</span><span><i style="background:#c8f560"></i>новое</span></div>
+  </div>
+</section>
+
+<section class="scene flip" id="compost" data-dur="12" data-title="Не прижились" style="--a:#ffb48a;--bg:#3a2f28">
+  <div class="txt">
+    <p class="kick rise">Компост</p>
+    <h2 class="rise" style="--d:.1s">Не <em>прижились</em></h2>
+    <p class="lead rise" style="--d:.3s">Не всё, что посажено, вырастает. CrowdSec продержался две недели, Frappe LMS — три. А Audiobookshelf ушёл ровно через два года и четыре дня после посадки, в один день с игровым сервером Satisfactory.</p>
+  </div>
+  <div class="viz">
+    <div class="grave" id="grave" role="img" aria-label="Пять увядших ростков: CrowdSec — 14 дней, Frappe LMS — 22 дня, KEDA — 11 месяцев, Satisfactory — 2 года, Audiobookshelf — 2 года и 4 дня"></div>
+    <p class="note">Срок жизни — от первого до последнего появления в Git.</p>
+  </div>
+</section>
+
+<section class="scene" id="move" data-dur="13" data-title="Сентябрь: великая пересадка" style="--a:#ffe08a;--bg:#9c3a22">
+  <div class="txt">
+    <p class="kick rise">Главная перемена года</p>
+    <h2 class="rise" style="--d:.1s">Сентябрь: <em>великая</em> пересадка</h2>
+    <p class="lead rise" style="--d:.3s">За три дня, 7–9 сентября, десять баз данных переехали в новый горшок. Каждая в четыре шага: поднять рядом, перелить, переключить — и только потом выбросить старый.</p>
+    <p class="note rise" style="--d:.5s">На той же неделе сменились система бэкапов и объектное хранилище. Сентябрь — 459 коммитов: больше, чем январь—май вместе (431).</p>
+  </div>
+  <div class="viz">
+    <svg viewBox="0 0 400 250" id="movev" role="img" aria-label="Десять ростков по одному пересаживаются из старого горшка в новый">
+      <path id="mpath" d="M70 140 Q200 -50 330 140" fill="none" stroke="#ffffff55" stroke-width="2" stroke-dasharray="3 7"/>
+      <path d="M22 160h96l-12 62H34z" fill="#8f8577"/><rect x="16" y="150" width="108" height="14" rx="5" fill="#a59a8a"/>
+      <path d="M282 160h96l-12 62H294z" fill="#5a1d10"/><rect x="276" y="150" width="108" height="14" rx="5" fill="#ffe08a"/>
+      <text x="70" y="244" text-anchor="middle" font-size="14">старая база</text><text x="330" y="244" text-anchor="middle" font-size="14">новая база</text>
+      <g id="boxes"></g>
+      <text x="200" y="150" text-anchor="middle" font-size="64" font-weight="900" style="fill:#ffe08a" id="mcount">0</text>
+      <text x="200" y="174" text-anchor="middle" font-size="14">из 10 баз</text>
+    </svg>
+  </div>
+</section>
+
+<section class="scene flip" id="torrents" data-dur="14" data-title="2 109 раздач сеют круглые сутки" style="--a:#ffd84d;--bg:#5e4300">
+  <div class="txt">
+    <p class="kick rise">Торренты · снимок на 21 декабря</p>
+    <div class="big rise" style="--d:.1s"><span data-n="2109">2 109</span></div>
+    <h2 class="rise sub" style="--d:.2s">раздач сеют круглые сутки</h2>
+    <p class="lead rise" style="--d:.35s">Я думал, что отдаю 400 ГБ в сутки. Метрики говорят — 822. Ровно, как по линейке: около 9,5 МБ/с днём и ночью.</p>
+    <div class="chips rise" style="--d:.5s"><span class="chip"><b>18,1 ТБ</b> на раздаче</span><span class="chip"><b>491 ТБ</b> отдано за всё время</span><span class="chip">рейтинг <b>12,3</b></span></div>
+  </div>
+  <div class="viz"><div class="chart" id="c-tor"></div>
+    <p class="note">Сутки — 16–20 декабря: метрики хранятся только с 15-го. «За всё время» — счётчик клиента с установки, не за год. «400» — по памяти, не измерение.</p></div>
+</section>
+
+<section class="scene" id="ai" data-dur="12" data-title="Осенью завёлся ИИ" style="--a:#ff9ecf;--bg:#3b1f6e">
+  <div class="txt">
+    <p class="kick rise">Новые жители</p>
+    <h2 class="rise" style="--d:.1s">Осенью завёлся <em>ИИ</em></h2>
+    <p class="lead rise" style="--d:.3s">За 64 дня лоза доросла от шлюза моделей до ИИ-дежурного. Теперь обновления сначала читает ревьюер, а на алерты первым смотрит агент. Я — вторым.</p>
+  </div>
+  <div class="viz">
+    <svg viewBox="0 0 400 280" id="aiv" role="img" aria-label="Лоза ИИ-сервисов по датам запуска: 22 сентября шлюз моделей, 25 октября агент в мессенджере, 4 ноября ревьюер обновлений, 22 ноября свой браузер для агента, 23 ноября шлюз инструментов, 25 ноября ИИ-дежурный"></svg>
+  </div>
+</section>
+
+<section class="scene flip" id="home" data-dur="11" data-title="36 585 599 измерений" style="--a:#8ff0dd;--bg:#0b5563">
+  <div class="txt">
+    <p class="kick rise">Новые жители · с 11 ноября</p>
+    <div class="big rise" style="--d:.1s;font-size:clamp(44px,5.5vw,112px)"><span data-n="36585599">36 585 599</span></div>
+    <h2 class="rise sub" style="--d:.2s">измерений из двух домов</h2>
+    <p class="lead rise" style="--d:.35s">Температура, влажность, воздух, электричество — 122 ряда в одной базе. Второй дом далеко, поэтому его показания едут через VPN-туннель.</p>
+    <p class="note rise" style="--d:.5s">Сумма точек в базе за 11.11–21.12.2026 — почти миллион в сутки.</p>
+  </div>
+  <div class="viz">
+    <svg viewBox="0 0 400 260" id="homev" role="img" aria-label="Два дома отправляют показания в общую базу, второй — через туннель">
+      <path id="hp1" d="M80 200 Q110 90 200 70" fill="none" stroke="#ffffff55" stroke-width="2"/>
+      <path id="hp2" d="M320 200 Q290 90 200 70" fill="none" stroke="#8ff0dd" stroke-width="12" stroke-opacity=".25" stroke-linecap="round"/>
+      <path d="M320 200 Q290 90 200 70" fill="none" stroke="#8ff0dd" stroke-width="2" stroke-dasharray="5 6"/>
+      <circle cx="200" cy="62" r="30" fill="#063540" stroke="#8ff0dd" stroke-width="4"/><text x="200" y="67" text-anchor="middle" font-size="13">база</text>
+      <g fill="#063540" stroke="#fffaf0" stroke-width="4" stroke-linejoin="round"><path d="M50 235v-36l30-24 30 24v36z"/><path d="M290 235v-36l30-24 30 24v36z"/></g>
+      <text x="80" y="256" text-anchor="middle" font-size="13">дом</text><text x="320" y="256" text-anchor="middle" font-size="13">второй дом · VPN</text>
+      <g id="hdots"></g>
+    </svg>
+  </div>
+</section>
+
+<section class="scene" id="backstage" data-dur="11" data-title="Пока я сплю" style="--a:#ffd84d;--bg:#1b2a52">
+  <div class="txt">
+    <p class="kick rise">За кадром</p>
+    <h2 class="rise" style="--d:.1s">Пока я <em>сплю</em></h2>
+    <p class="lead rise" style="--d:.3s">Каждый час 27 приложений сами делают резервную копию. Сторож проверяет сайты, полицейский банит жадных пиров. Если грядку побьёт градом — есть из чего вырастить заново.</p>
+  </div>
+  <div class="viz">
+    <div class="tiles">
+      <div class="tile rise" style="--d:.3s"><b data-n="874">874</b><span>снимка в хранилище бэкапов · 21 декабря</span></div>
+      <div class="tile rise" style="--d:.4s"><b data-n="99.99" data-dec="2" data-suf=" %">99,99 %</b><span>успешных проверок 47 адресов · 15–21 декабря</span></div>
+      <div class="tile rise" style="--d:.5s"><b data-n="850">850</b><span>пиров в бане за жадность · 21 декабря</span></div>
+      <div class="tile rise" style="--d:.6s"><b data-n="2.9" data-dec="1" data-suf=" млн">2,9 млн</b><span>строк логов в сутки · среднее за 15–20 декабря</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="final" data-dur="0" data-title="Растём дальше" style="--a:#ffd84d;--bg:#0f3d2e">
+  <div class="txt">
+    <p class="kick rise">Финал</p>
+    <h2 class="rise" style="--d:.15s">Растём <em>дальше</em></h2>
+    <p class="lead rise" style="--d:.4s">Тот же цветок, что на обложке, — только теперь в теплице 88 растений вместо 54, и с него уже летят семена. План на 2027-й: быстрый SSD-ярус для NAS и запас по процессору.</p>
+    <button class="btn rise" style="--d:.7s" id="again">↺ Смотреть заново</button>
+    <p class="cred rise" style="--d:.9s">Источники: история Git, снимок кластера на 21.12.2026, метрики за последние дни декабря, показания датчиков с 11.11, счётчики в базах приложений, статистика медиасервера и ИИ-ревьюера. Период 1.01–21.12.2026, время варшавское. Данные собраны, проверены и смонтированы с помощью ИИ (Claude). Все числа — агрегаты; адреса, имена и версии убраны.</p>
+  </div>
+</section>
+
+</main>
+
+<nav id="nav" aria-label="Управление показом">
+  <button id="prev" aria-label="Назад">←</button>
+  <button id="play" aria-label="Автопоказ" aria-pressed="false">▶</button>
+  <span id="cnt" aria-live="polite">1 / 15</span>
+  <div id="prog" role="progressbar" aria-label="Прогресс" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1"><i></i></div>
+  <button id="mot" aria-label="Анимация" aria-pressed="true" title="Анимация">✦</button>
+  <button id="mapb" aria-label="Карта глав" aria-expanded="false">☰</button>
+  <button id="next" aria-label="Вперёд">→</button>
+</nav>
+<div id="map" role="dialog" aria-label="Карта глав" data-nonav><button id="mapx" aria-label="Закрыть карту">✕</button><ol id="mapl"></ol></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var NB=' ';
+function fmt(v,dec){var s=Math.abs(v).toFixed(dec||0).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,NB);return (v<0?'−':'')+s.join(',')}
+
+/* ---------- data (aggregates only) ---------- */
+var MON=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+var MONF=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь (по 21-е)'];
+var C_ALL=[143,37,182,58,11,130,76,37,459,216,303,128],C_ME=[80,0,87,17,0,26,35,0,333,51,139,29];
+var C_BOT=C_ALL.map(function(v,i){return v-C_ME[i]});
+var HOURS=[90,32,3,0,0,0,0,0,1,7,11,9,23,47,42,16,25,46,9,95,51,78,131,81];
+var WATCH=[28.1,102.8,84.8,12.9,33.5,45.1,15.6,3.7,30.2,19.1,44.4,28.7];
+var T_UP=[828.6,808.1,826.4,824.3,824.6],T_DN=[25.7,25.0,25.5,29.7,25.4];
+var CHAPTERS=[['Старт',['cover','scale']],['Урожай',['harvest','watched']],['Год в коммитах',['commits','clock','renovate']],['Смена состава',['timeline','compost','move']],['Жители',['torrents','ai','home']],['За кадром и финал',['backstage','final']]];
+var ALIAS={intro:'cover',start:'cover',migration:'move',end:'final',credits:'final',graveyard:'compost',library:'harvest'};
+
+/* ---------- state ---------- */
+var scenes=$$('.scene'),N=scenes.length,cur=-1,calm=false,auto=false,autoT=0,timers=[],swapT=0,mapOpen=false;
+var S={};
+function later(f,ms){var id=setTimeout(f,calm?0:ms);timers.push(id);return id}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function idx(id){for(var i=0;i<N;i++)if(scenes[i].id===id)return i;return -1}
+function fromHash(){var h=decodeURIComponent(location.hash.replace(/^#/,''));var i=idx(h);if(i<0&&ALIAS[h])i=idx(ALIAS[h]);return i}
+
+/* ---------- canvas: greenhouse glass, pollen, plants ---------- */
+var cv=$('#space'),cx=cv.getContext('2d'),W=0,H=0,DPR=1,motes=[],gust=0,warp={t0:-1e9,dir:1,from:null,bg0:null};
+function rgb(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+var BG=scenes.map(function(s){return rgb(s.style.getPropertyValue('--bg').trim()||'#0f3d2e')}),AC=scenes.map(function(s){return s.style.getPropertyValue('--a').trim()});
+var KIND=['flower','leafy','flower','leafy','leafy','flower','leafy','leafy','wilt','flower','leafy','flower','leafy','leafy','flower'];
+function layout(i){var id=scenes[i].id,port=H>W,hero=id==='cover'||id==='final';
+  if(hero)return port?{x:W*(id==='final'?.74:.68),y:H*.925,h:H*(id==='final'?.22:.34),kind:'flower',hero:1,fly:id==='cover',seeds:id==='final',ac:AC[i],i:i}:{x:W*.76,y:H*.93,h:H*.58,kind:'flower',hero:1,fly:id==='cover',seeds:id==='final',ac:AC[i],i:i};
+  var left=i%2===0;return {x:left?W*(port?.08:.022):W*(port?.92:.978),y:H*(port?.93:.94),h:port?H*.17:H*.28,kind:KIND[i]||'leafy',ac:AC[i],al:port?.45:.95,i:i}}
+function resize(){DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+  var n=Math.round(Math.min(90,W*H/14000));motes=[];var s=11;function rnd(){s=(s*16807)%2147483647;return s/2147483647}
+  for(var i=0;i<n;i++)motes.push({x:rnd(),y:rnd(),z:.3+rnd()*.7,p:rnd()*6.28})}
+function leaf(x,y,len,ang,col){cx.save();cx.translate(x,y);cx.rotate(ang);cx.fillStyle=col;cx.beginPath();cx.moveTo(0,0);cx.bezierCurveTo(len*.3,-len*.42,len*.8,-len*.36,len,0);cx.bezierCurveTo(len*.8,len*.3,len*.3,len*.36,0,0);cx.fill();
+  cx.strokeStyle='rgba(0,0,0,.18)';cx.lineWidth=Math.max(1,len*.025);cx.beginPath();cx.moveTo(len*.08,0);cx.lineTo(len*.9,0);cx.stroke();cx.restore()}
+function plant(L,g,al,t,dx){if(!L||al<=.01)return;var h=L.h,x=L.x+(dx||0),y=L.y,wilt=L.kind==='wilt',sw=calm?0:Math.sin(t*.0011+L.i)*.05;
+  var G1=wilt?'#8a7355':'#3fae6a',G2=wilt?'#6b5a44':'#7ed957',ST=wilt?'#6b5a44':'#2c8a50';
+  cx.save();cx.globalAlpha=al*(L.al||1);
+  var pw=h*(L.hero?.2:.24),ph=h*(L.hero?.15:.18);
+  function stem(s){var bend=wilt?Math.pow(s,2.2)*h*.42:Math.sin(s*1.7+L.i)*h*.07*s;return [x+bend+sw*h*s*s,y-ph-s*h*g*(wilt?.78:1)+(wilt?Math.pow(s,3)*h*.22*g:0)]}
+  cx.strokeStyle=ST;cx.lineWidth=Math.max(3,h*.022);cx.lineCap='round';cx.beginPath();for(var k=0;k<=20;k++){var p=stem(k/20);k?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])}cx.stroke();
+  var n=L.hero?9:6;for(var i=0;i<n;i++){var s=(i+1)/(n+1.2),a=Math.max(0,Math.min(1,(g-s*.85)*5));if(a<=0)continue;var q=stem(s),side=i%2?1:-1,len=h*(L.hero?.25:.27)*(1-s*.45)*a;
+    var ang=side>0?(-.5+s*.25+sw*2+(wilt?.9:0)):(Math.PI+.5-s*.25+sw*2-(wilt?.9:0));leaf(q[0],q[1],len,ang,i%3===0?G2:G1)}
+  if(L.kind==='flower'){var f=Math.max(0,Math.min(1,(g-.8)*5)),tp=stem(1);if(f>0){var R=h*(L.hero?.13:.11)*f;cx.save();cx.translate(tp[0],tp[1]);cx.rotate(sw*3+(calm?0:t*.00008));
+      for(var j=0;j<9;j++){cx.rotate(6.2832/9);cx.fillStyle=L.ac;cx.beginPath();cx.ellipse(0,-R*.95,R*.36,R*.72,0,0,6.2832);cx.fill()}
+      cx.fillStyle='#ff7a3d';cx.beginPath();cx.arc(0,0,R*.42,0,6.2832);cx.fill();cx.restore();
+      if(L.seeds&&f>=1){cx.strokeStyle='#fffaf0';cx.fillStyle='#fffaf0';cx.lineWidth=1.5;for(var m=0;m<7;m++){var u=calm?(m+1)/8:(((t*.00011)+m/7)%1),sx=tp[0]+Math.sin(u*5+m*2)*h*.07+u*h*.34,sy=tp[1]-u*h*.62-R;cx.globalAlpha=al*(u>.85?(1-u)/.15:Math.min(1,u*8));
+          cx.beginPath();cx.moveTo(sx,sy);cx.lineTo(sx-h*.012,sy+h*.035);cx.stroke();
+          for(var z=0;z<5;z++){var za=-2.5+z*.45;cx.beginPath();cx.moveTo(sx,sy);cx.lineTo(sx+Math.cos(za)*h*.02,sy+Math.sin(za)*h*.02);cx.stroke()}
+          cx.beginPath();cx.arc(sx-h*.012,sy+h*.037,h*.005,0,6.2832);cx.fill()}cx.globalAlpha=al}
+      if(L.fly){var a2=calm?1.1:t*.0007,bx=tp[0]+Math.cos(a2)*h*.3,by=tp[1]+Math.sin(a2*1.7)*h*.12-h*.02,fl=calm?.8:Math.abs(Math.sin(t*.012)),bs=h*.04;
+        cx.save();cx.translate(bx,by);cx.rotate(Math.cos(a2)*.4);cx.fillStyle='#ff9ecf';cx.beginPath();cx.ellipse(-bs*.55*fl,-bs*.2,bs*.6*fl+1,bs*.8,-.3,0,6.2832);cx.ellipse(bs*.55*fl,-bs*.2,bs*.6*fl+1,bs*.8,.3,0,6.2832);cx.fill();
+        cx.fillStyle='#fffaf0';cx.beginPath();cx.ellipse(-bs*.4*fl,bs*.5,bs*.4*fl+1,bs*.45,.3,0,6.2832);cx.ellipse(bs*.4*fl,bs*.5,bs*.4*fl+1,bs*.45,-.3,0,6.2832);cx.fill();
+        cx.fillStyle='#14241c';cx.fillRect(-1.5,-bs*.7,3,bs*1.5);cx.restore()}}}
+  cx.fillStyle='#c9532c';cx.beginPath();cx.moveTo(x-pw*.5,y-ph);cx.lineTo(x+pw*.5,y-ph);cx.lineTo(x+pw*.36,y);cx.lineTo(x-pw*.36,y);cx.closePath();cx.fill();
+  cx.fillStyle='#e8703f';cx.fillRect(x-pw*.58,y-ph-ph*.22,pw*1.16,ph*.3);
+  cx.restore()}
+var lastT=0;
+function frame(t){requestAnimationFrame(frame);if(document.hidden)return;var dt=Math.min(50,t-lastT);lastT=t;if(calm)t=20000;
+  var el=t-warp.t0,k=calm?1:Math.min(1,el/850),boost=k<1?Math.sin(Math.PI*k):0;
+  if(!calm)gust+=dt*(.000006+boost*.0009*warp.dir);
+  var bg=cur>=0?BG[cur]:[15,61,46];if(k<1&&warp.bg0){var e0=k*k*(3-2*k);bg=bg.map(function(v,i){return Math.round(warp.bg0[i]+(v-warp.bg0[i])*e0)})}
+  cx.globalAlpha=1;cx.fillStyle='rgb('+bg.join(',')+')';cx.fillRect(0,0,W,H);
+  var vg=cx.createRadialGradient(W*.5,H*.35,0,W*.5,H*.5,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(255,255,255,.09)');vg.addColorStop(1,'rgba(0,0,0,.28)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
+  cx.strokeStyle='rgba(255,255,255,.07)';cx.lineWidth=2;var cols=W>H?8:4;cx.beginPath();for(var c=1;c<cols;c++){cx.moveTo(W*c/cols,0);cx.lineTo(W*c/cols,H)}
+  cx.moveTo(0,H*.3);cx.quadraticCurveTo(W*.5,H*.02,W,H*.3);cx.moveTo(0,H*.64);cx.lineTo(W,H*.64);cx.stroke();
+  cx.lineCap='round';for(var i=0;i<motes.length;i++){var m=motes[i],x=(((m.x+gust*m.z*5)%1)+1)%1*W,y=(((m.y-(calm?0:t*.000006*m.z))%1)+1)%1*H,a=.25+.45*m.z*(calm?.8:(.7+.3*Math.sin(t*.0015+m.p)));
+    cx.strokeStyle='rgba(255,246,200,'+a.toFixed(2)+')';cx.lineWidth=m.z*3.4;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-warp.dir*boost*m.z*W*.1+.1,y);cx.stroke()}
+  if(cur<0)return;var L=layout(cur),g=calm?1:Math.max(0,Math.min(1,(el-200)/1500));g=1-Math.pow(1-g,3);
+  if(k<1&&warp.from){var e=k*k*(3-2*k);plant(warp.from,1,1-e,t,-warp.dir*e*W*.5)}
+  plant(L,g,1,t,0);
+  var sc=S[scenes[cur].id];if(sc&&sc.tick&&!calm&&scenes[cur].classList.contains('in'))sc.tick(t)}
+
+/* ---------- helpers: count-up, charts ---------- */
+function countUp(root){$$('[data-n]',root).forEach(function(el){var v=+el.dataset.n,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'',fin=fmt(v,dec)+suf;
+  if(calm){el.textContent=fin;return}var t0=performance.now(),d=1000;el.textContent=fmt(0,dec)+suf;
+  (function step(){if(!root.classList.contains('on')){el.textContent=fin;return}var k=Math.min(1,(performance.now()-t0)/d),e=1-Math.pow(1-k,3);el.textContent=k<1?fmt(v*e,dec)+suf:fin;if(k<1)requestAnimationFrame(step)})()})}
+function Chart(host,cfg){var keys=Object.keys(cfg.series),key=cfg.start||keys[0],sel=cfg.hi,n=cfg.labels.length;
+  host.innerHTML='';host.setAttribute('data-nonav','');
+  if(keys.length>1){var tg=document.createElement('div');tg.className='tog';tg.setAttribute('role','group');tg.setAttribute('aria-label','Что показать');
+    keys.forEach(function(k){var b=document.createElement('button');b.textContent=cfg.series[k].name;b.dataset.k=k;b.onclick=function(){set(k);hold()};tg.appendChild(b)});host.appendChild(tg)}
+  var rd=document.createElement('div');rd.className='read';rd.setAttribute('aria-live','polite');host.appendChild(rd);
+  var bw=document.createElement('div');bw.className='bars';bw.tabIndex=0;bw.setAttribute('role','slider');bw.setAttribute('aria-label',cfg.aria+'. Стрелки влево и вправо двигают курсор');bw.setAttribute('aria-valuemin',0);bw.setAttribute('aria-valuemax',n-1);
+  var xl=document.createElement('div');xl.className='xl';xl.setAttribute('aria-hidden','true');
+  for(var i=0;i<n;i++){var b=document.createElement('div');b.className='bar';b.innerHTML='<i></i>';b.style.setProperty('--dl',(.15+i*.6/n).toFixed(2)+'s');bw.appendChild(b);
+    var s=document.createElement('span');s.textContent=cfg.labels[i];xl.appendChild(s)}
+  host.appendChild(bw);host.appendChild(xl);
+  var alt=document.createElement('p');alt.className='sr';alt.textContent=cfg.alt;host.appendChild(alt);
+  function set(k){key=k;var sr=cfg.series[k],mx=Math.max.apply(null,sr.vals);
+    $$('.bar',bw).forEach(function(b,i){var v=sr.vals[i];b.classList.toggle('zero',v===0);b.firstChild.style.setProperty('--h',(v/mx*100).toFixed(2)+'%')});
+    $$('.tog button',host).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});pick(sel)}
+  function pick(i){sel=Math.max(0,Math.min(n-1,i));var sr=cfg.series[key],v=sr.vals[sel],lab=cfg.full?cfg.full[sel]:cfg.labels[sel],val=fmt(v,sr.dec||0)+NB+sr.unit;
+    $$('.bar',bw).forEach(function(b,j){b.classList.toggle('sel',j===sel)});
+    rd.innerHTML=lab+' — <span>'+val+'</span>';bw.setAttribute('aria-valuenow',sel);bw.setAttribute('aria-valuetext',lab+' — '+val)}
+  function at(e){var r=bw.getBoundingClientRect();pick(Math.floor((e.clientX-r.left)/r.width*n));hold()}
+  var down=false;bw.addEventListener('pointerdown',function(e){down=true;try{bw.setPointerCapture(e.pointerId)}catch(_){}at(e)});
+  bw.addEventListener('pointermove',function(e){if(down||e.pointerType==='mouse')at(e)});
+  bw.addEventListener('pointerup',function(){down=false});bw.addEventListener('pointercancel',function(){down=false});
+  bw.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){pick(sel+(e.key==='ArrowRight'?1:-1));hold();e.preventDefault();e.stopPropagation()}});
+  set(key);return {set:set,pick:pick}}
+
+/* ---------- build visuals ---------- */
+Chart($('#c-watch'),{labels:MON,full:MONF,hi:1,aria:'Часы просмотра по месяцам',
+  alt:'Часы просмотра по месяцам 2026 года: максимум в феврале — 102,8 часа, в марте 84,8; минимум в августе — 3,7 часа. Всего 448,9 часа.',series:{h:{name:'Часы',unit:'ч',vals:WATCH,dec:1}}});
+Chart($('#c-commits'),{labels:MON,full:MONF,hi:8,aria:'Коммиты по месяцам',
+  alt:'Коммиты по месяцам 2026 года: максимум в сентябре — 459, из них 333 мои; минимум в мае — 11, все от Renovate.',
+  series:{all:{name:'Все',unit:'коммитов',vals:C_ALL},me:{name:'Я',unit:'коммитов',vals:C_ME},bot:{name:'Renovate',unit:'коммитов',vals:C_BOT}}});
+Chart($('#c-tor'),{labels:['16.12','17.12','18.12','19.12','20.12'],full:['16 декабря','17 декабря','18 декабря','19 декабря','20 декабря'],hi:0,aria:'Торрент-трафик по суткам',
+  alt:'Отдача за сутки 16–20 декабря: от 808 до 829 ГБ, в среднем 822 ГБ. Приём: 25–30 ГБ в сутки.',
+  series:{up:{name:'Отдача',unit:'ГБ за сутки',vals:T_UP,dec:1},dn:{name:'Приём',unit:'ГБ за сутки',vals:T_DN,dec:1}}});
+
+(function bushes(){var g='',tot=[82,83,82],xs=[70,210,350],col=['#ffb3d9','#ffd84d','#c8f560'];
+  for(var m=0;m<3;m++){var d='';for(var i=0;i<tot[m];i++){var a=i*2.39996,r=5.4*Math.sqrt(i+.5);d+='<circle class="cs" style="--dl:'+(.2+i*.012).toFixed(2)+'s" cx="'+(xs[m]+Math.cos(a)*r).toFixed(1)+'" cy="'+(66+Math.sin(a)*r).toFixed(1)+'" r="3.1" fill="'+col[m]+'"/>'}
+    g+='<path d="M'+xs[m]+' 150V70" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/>'+d+'<path d="M'+(xs[m]-30)+' 150h60l-8 34h-44z" fill="#3d0f24" stroke="#fffaf0" stroke-width="3" stroke-linejoin="round"/><text x="'+xs[m]+'" y="173" text-anchor="middle" font-size="12">узел '+(m+1)+'</text>'}
+  $('#bushes').innerHTML=g})();
+
+(function clock(){var g='',mx=131;
+  for(var h=0;h<24;h++){var a=(h/24)*6.2832-1.5708,c=Math.cos(a),s=Math.sin(a),r0=52,r1=52+(HOURS[h]/mx)*86;
+    g+='<circle cx="'+(160+c*r0).toFixed(1)+'" cy="'+(160+s*r0).toFixed(1)+'" r="2" fill="#ffffff66"/>';
+    if(HOURS[h])g+='<line class="spoke'+(h===22?' pk':'')+'" pathLength="1" style="--dl:'+(.1+h*.03).toFixed(2)+'s" x1="'+(160+c*r0).toFixed(1)+'" y1="'+(160+s*r0).toFixed(1)+'" x2="'+(160+c*r1).toFixed(1)+'" y2="'+(160+s*r1).toFixed(1)+'"/>';
+    if(h%6===0)g+='<text x="'+(160+c*152).toFixed(1)+'" y="'+(160+s*152+5).toFixed(1)+'" text-anchor="middle" font-size="13" style="fill:#ffffffd0">'+(h<10?'0':'')+h+':00</text>'}
+  g+='<circle cx="160" cy="160" r="44" fill="#ff7a3d"/><text x="160" y="157" text-anchor="middle" font-size="26" font-weight="900">797</text><text x="160" y="174" text-anchor="middle" font-size="11">коммитов</text>';
+  var a22=(22/24)*6.2832-1.5708;g+='<text x="'+(160+Math.cos(a22)*150-6).toFixed(1)+'" y="'+(160+Math.sin(a22)*150+2).toFixed(1)+'" text-anchor="end" font-size="14">22:00 · 131</text>';
+  $('#clockv').innerHTML=g})();
+
+(function timeline(){function f(m,d){var md=[0,31,59,90,120,151,181,212,243,273,304,334];return (md[m-1]+d-1)/365*100}
+  var rows=[['Логи',[['old',0,f(1,13)],['new',f(1,13),100]]],['Бэкапы томов',[['old',0,f(9,6)],['new',f(9,5),100]]],['Базы данных',[['old',0,f(9,9)],['new',f(9,7),100]]],
+   ['Заявки на кино',[['old',0,f(9,16)],['new',f(9,16),100]]],['Панель контейнеров',[['old',0,f(11,14)],['new',f(11,11),100]]],['ИИ-сервисы',[['new',f(9,22),100]]],['Датчики двух домов',[['new',f(11,11),100]]]];
+  var h='';rows.forEach(function(r,i){h+='<div class="row"><div class="nm">'+r[0]+'</div><div class="tr">';
+    r[1].forEach(function(s,j){var end=Math.min(s[2],f(12,21));h+='<div class="seg '+s[0]+'" style="left:'+s[1].toFixed(2)+'%;width:'+Math.max(2.2,end-s[1]).toFixed(2)+'%;--dl:'+(.15+i*.09+j*.25).toFixed(2)+'s"></div>'});
+    h+='</div></div>'});
+  h+='<div class="ax"><span></span><div><span>янв</span><span>апр</span><span>июл</span><span>окт</span><span>дек</span></div></div>';$('#tl').innerHTML=h})();
+
+(function grave(){var G=[['CrowdSec','14 дней','26.10 – 9.11',78],['Frappe LMS','22 дня','15.11 – 7.12',70],['KEDA','11 месяцев','13.01 – 13.12',58],['Satisfactory','2 года','до 6.09',44],['Audiobookshelf','2 года и 4 дня','до 6.09',44]],h='';
+  G.forEach(function(g,i){h+='<div class="gv rise" style="--d:'+(.2+i*.12)+'s"><svg viewBox="0 0 80 100" aria-hidden="true"><g class="droop" style="--r:'+g[3]+'deg;--dl:'+(.7+i*.2)+'s"><path d="M40 78V'+(46-i*5)+'" stroke="#8a7355" stroke-width="4" stroke-linecap="round"/><path d="M40 '+(58-i*3)+'q-18-8-22 4q14 8 22-4zM40 '+(50-i*4)+'q18-10 23 2q-13 9-23-2z" fill="#a08a63"/></g><path d="M22 78h36l-5 20H27z" fill="#c9532c"/><rect x="19" y="73" width="42" height="8" rx="3" fill="#e8703f"/></svg>'+g[0]+'<b>'+g[1]+'</b><small>'+g[2]+'</small></div>'});
+  $('#grave').innerHTML=h})();
+
+(function boxes(){var g='';for(var i=0;i<10;i++)g+='<g><path d="M0 6V-4" stroke="#fffaf0" stroke-width="2.5" stroke-linecap="round"/><path d="M0 -3q-9-6-10 2q6 5 10-2zM0 -5q9-7 10 1q-6 6-10-1z" fill="#c8f560"/></g>';$('#boxes').innerHTML=g})();
+(function ai(){var P=[[45,185,'22.09','шлюз моделей','start',28],[105,95,'25.10','агент в мессенджере','middle',-32],[170,185,'04.11','ревьюер обновлений','middle',62],[235,95,'22.11','свой браузер','middle',-66],[300,185,'23.11','шлюз инструментов','middle',28],[355,95,'25.11','ИИ-дежурный','end',-32]],g='';
+  for(var i=0;i<P.length-1;i++){var mx=(P[i][0]+P[i+1][0])/2;g+='<path class="cl" pathLength="1" style="--dl:'+(.4+i*.55)+'s;stroke:#7ed957;stroke-width:4" d="M'+P[i][0]+' '+P[i][1]+'C'+mx+' '+P[i][1]+' '+mx+' '+P[i+1][1]+' '+P[i+1][0]+' '+P[i+1][1]+'"/>'}
+  P.forEach(function(p,i){var y=p[1]+p[5];if(Math.abs(p[5])>40)g+='<line class="cs" style="--dl:'+(.2+i*.55)+'s" x1="'+p[0]+'" y1="'+(p[1]+(p[5]>0?16:-16))+'" x2="'+p[0]+'" y2="'+(p[5]>0?y-14:y+22)+'" stroke="#ffffff66" stroke-width="1.5" stroke-dasharray="2 4"/>';
+    var pet='';for(var k=0;k<6;k++)pet+='<ellipse cx="'+p[0]+'" cy="'+(p[1]-8)+'" rx="4" ry="7" fill="#ff9ecf" transform="rotate('+(k*60)+' '+p[0]+' '+p[1]+')"/>';
+    g+='<g class="cs" style="--dl:'+(.2+i*.55)+'s">'+pet+'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="#ffd84d"/><text x="'+p[0]+'" y="'+y+'" text-anchor="'+p[4]+'" font-size="13" style="fill:#ffd0e8">'+p[2]+'</text><text x="'+p[0]+'" y="'+(y+16)+'" text-anchor="'+p[4]+'" font-size="13">'+p[3]+'</text></g>'});
+  $('#aiv').innerHTML=g})();
+(function hd(){var g='';for(var i=0;i<12;i++)g+='<circle r="4" fill="'+(i%2?'#8ff0dd':'#ffd84d')+'"/>';$('#hdots').innerHTML=g})();
+
+/* ---------- scene hooks ---------- */
+S.move={t0:0,enter:function(){this.t0=performance.now()+500;this.len=$('#mpath').getTotalLength();this.draw(calm?1e9:0)},tick:function(t){this.draw(t-this.t0)},
+  draw:function(el){var p=$('#mpath'),bs=$$('#boxes g'),done=0;for(var i=0;i<bs.length;i++){var k=Math.max(0,Math.min(1,(el-i*480)/1500)),e=k*k*(3-2*k),pt=p.getPointAtLength(this.len*e),sx=30+(i%5)*20,sy=i>4?134:144;
+    if(k>=1){done++;bs[i].setAttribute('transform','translate('+(sx+260)+' '+sy+')')}else if(k<=0)bs[i].setAttribute('transform','translate('+sx+' '+sy+')');else bs[i].setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+') rotate('+(Math.sin(k*9)*14).toFixed(1)+')')}
+    $('#mcount').textContent=done}};
+S.home={enter:function(){this.a=$('#hp1');this.b=$('#hp2');this.la=this.a.getTotalLength();this.lb=this.b.getTotalLength();if(calm)this.tick(3000)},
+  tick:function(t){var ds=$$('#hdots circle');for(var i=0;i<ds.length;i++){var p=i%2?this.b:this.a,l=i%2?this.lb:this.la,u=((t*.00028+i*.167)%1),pt=p.getPointAtLength(l*u);ds[i].setAttribute('cx',pt.x);ds[i].setAttribute('cy',pt.y);ds[i].setAttribute('opacity',u>.92?(1-u)/.08:1)}}};
+
+/* ---------- navigation ---------- */
+function go(i,opts){i=Math.max(0,Math.min(N-1,i));if(i===cur)return;var prev=cur,dir=i>prev?1:-1;
+  clearTimers();clearTimeout(swapT);clearTimeout(autoT);
+  if(prev>=0){warp.from=layout(prev);warp.bg0=BG[prev];scenes[prev].classList.remove('in')}else{warp.from=null;warp.bg0=null}
+  warp.dir=dir;warp.t0=calm?-1e9:performance.now();cur=i;
+  var id=scenes[i].id;if(!(opts&&opts.keepHash)){try{history.replaceState(null,'','#'+id)}catch(_){location.hash=id}}
+  $('#cnt').textContent=(i+1)+' / '+N;$('#prog i').style.width=((i+1)/N*100)+'%';$('#prog').setAttribute('aria-valuenow',i+1);
+  $('#prev').disabled=i===0;$('#next').disabled=i===N-1;
+  $$('#mapl button').forEach(function(b){b.setAttribute('aria-current',b.dataset.id===id)});
+  swapT=setTimeout(function(){scenes.forEach(function(s,j){if(j!==i)s.classList.remove('on','in')});var sc=scenes[i];sc.classList.add('on');void sc.offsetWidth;sc.classList.add('in');
+    countUp(sc);if(S[id]&&S[id].enter)S[id].enter();schedule()},(prev<0||calm)?0:430)}
+function next(){go(cur+1)}function prevS(){go(cur-1)}
+function schedule(){clearTimeout(autoT);if(!auto||mapOpen||document.hidden)return;var d=+scenes[cur].dataset.dur;if(cur>=N-1||!d){if(cur>=N-1)setAuto(false);return}autoT=setTimeout(next,d*1000)}
+function hold(){if(auto){clearTimeout(autoT);autoT=setTimeout(schedule,9000)}}
+function setAuto(v){auto=v;var b=$('#play');b.setAttribute('aria-pressed',v);b.textContent=v?'❚❚':'▶';b.setAttribute('aria-label',v?'Пауза':'Автопоказ');if(v&&cur>=N-1)go(0);schedule()}
+function setCalm(v,save){calm=v;document.body.classList.toggle('calm',v);var b=$('#mot');b.setAttribute('aria-pressed',!v);b.setAttribute('aria-label',v?'Включить анимацию':'Выключить анимацию');b.title=b.getAttribute('aria-label');
+  if(save){try{localStorage.setItem('wrapped-motion',v?'off':'on')}catch(_){}}
+  if(cur>=0){var sc=scenes[cur],id=sc.id;clearTimers();countUp(sc);if(S[id]&&S[id].enter)S[id].enter()}}
+function setMap(v){mapOpen=v;$('#map').classList.toggle('open',v);$('#mapb').setAttribute('aria-expanded',v);if(v){clearTimeout(autoT);var c=$('#mapl [aria-current=true]');(c||$('#mapx')).focus()}else{$('#mapb').focus();schedule()}}
+
+(function buildMap(){var h='',n=0;CHAPTERS.forEach(function(c){h+='<li><h3>'+c[0]+'</h3></li>';c[1].forEach(function(id){n++;h+='<li><button data-id="'+id+'"><small>'+(n<10?'0':'')+n+'</small>'+$('#'+id).dataset.title+'</button></li>'})});
+  $('#mapl').innerHTML=h;$$('#mapl button').forEach(function(b){b.onclick=function(){setMap(false);go(idx(b.dataset.id))}})})();
+
+$('#prev').onclick=prevS;$('#next').onclick=next;$('#play').onclick=function(){setAuto(!auto)};$('#mot').onclick=function(){setCalm(!calm,true)};
+$('#mapb').onclick=function(){setMap(!mapOpen)};$('#mapx').onclick=function(){setMap(false)};$('#again').onclick=function(){go(0)};
+
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='Escape'&&mapOpen){setMap(false);return}if(mapOpen)return;
+  var tg=e.target,onBtn=tg.closest&&tg.closest('button,[role=slider],a,input');
+  if((e.key===' '||e.key==='Enter')&&onBtn)return;
+  switch(e.key){case 'ArrowRight':case 'ArrowDown':case 'PageDown':case ' ':next();break;case 'ArrowLeft':case 'ArrowUp':case 'PageUp':prevS();break;case 'Home':go(0);break;case 'End':go(N-1);break;default:return}
+  e.preventDefault()});
+
+var wLock=false,wT=0,wAcc=0;
+window.addEventListener('wheel',function(e){if(mapOpen)return;e.preventDefault();var d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(e.deltaMode===1)d*=30;
+  clearTimeout(wT);wT=setTimeout(function(){wLock=false;wAcc=0},600);if(wLock)return;wAcc+=d;if(Math.abs(wAcc)<40)return;wLock=true;(wAcc>0?next:prevS)();wAcc=0},{passive:false});
+
+var ts=null;
+window.addEventListener('touchstart',function(e){ts=(mapOpen||e.target.closest('[data-nonav],#nav')||e.touches.length>1)?null:{x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+window.addEventListener('touchend',function(e){if(!ts)return;var c=e.changedTouches[0],dx=c.clientX-ts.x,dy=c.clientY-ts.y,ax=Math.abs(dx),ay=Math.abs(dy);ts=null;if(Math.max(ax,ay)<48)return;((ax>ay?dx:dy)<0?next:prevS)()},{passive:true});
+
+window.addEventListener('hashchange',function(){var i=fromHash();if(i>=0&&i!==cur)go(i,{keepHash:true})});
+document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(autoT);else{lastT=performance.now();schedule()}});
+var rT=0;window.addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(resize,80)});
+window.addEventListener('orientationchange',function(){setTimeout(resize,200)});
+
+/* ---------- boot ---------- */
+var og=/[?&]og\b/.test(location.search);if(og)document.body.classList.add('og');
+var pref=null;try{pref=localStorage.getItem('wrapped-motion')}catch(_){}
+var sysCalm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+setCalm(og?true:(pref?pref==='off':sysCalm),false);
+resize();var first=fromHash();go(first<0?0:first,{keepHash:first<0&&!location.hash});requestAnimationFrame(frame);
+window.__wrapped={go:go,get cur(){return cur},get auto(){return auto},get calm(){return calm}};
+})();
+</script>
+</body>
+</html>
