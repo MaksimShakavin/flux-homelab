@@ -9,7 +9,7 @@ configMapGenerator:
   - name: wrapped-site
     files:
       - ./resources/index.html
-      - ./resources/og.png
+      - og.png=./resources/og.bin
 generatorOptions:
   disableNameSuffixHash: true
   annotations:
