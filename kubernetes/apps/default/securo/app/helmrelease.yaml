@@ -100,6 +100,21 @@ spec:
               ]
             env: *env
             envFrom: *envFrom
+            probes:
+              # the broker reconnect loop can deadlock without the process exiting
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  exec:
+                    command:
+                      - sh
+                      - -c
+                      - celery -A app.worker inspect ping -d celery@$HOSTNAME --timeout 10
+                  initialDelaySeconds: 60
+                  periodSeconds: 60
+                  timeoutSeconds: 30
+                  failureThreshold: 3
             securityContext: *hardenedSec
             resources:
               requests:
