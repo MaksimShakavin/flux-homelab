@@ -1,0 +1,41 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: postgres-${APP}
+spec:
+  podSelector:
+    matchLabels:
+      cnpg.io/cluster: postgres-${APP}
+      cnpg.io/podRole: instance
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ${APP_NAMESPACE}
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: ${APP}
+      ports:
+        - protocol: TCP
+          port: 5432
+    # replication and instance-manager status between this cluster's own instances
+    - from:
+        - podSelector:
+            matchLabels:
+              cnpg.io/cluster: postgres-${APP}
+      ports:
+        - protocol: TCP
+          port: 5432
+        - protocol: TCP
+          port: 8000
+    # without the operator on the status port the cluster can't fail over or reconcile
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: cloudnative-pg
+      ports:
+        - protocol: TCP
+          port: 8000

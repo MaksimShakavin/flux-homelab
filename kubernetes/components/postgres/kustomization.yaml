@@ -7,3 +7,4 @@ resources:
   - ./objectstore.yaml
   - ./scheduledbackup.yaml
   - ./externalsecret.yaml
+  - ./networkpolicy-audit.yaml
