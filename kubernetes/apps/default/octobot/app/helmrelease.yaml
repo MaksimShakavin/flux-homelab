@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: drakkarsoftware/octobot
-              tag: 2.1.13@sha256:56c42b40066afea4ebad52c44423ae23360e3ff51735efafe5a27fb499d6dd87
+              tag: 3.0.0@sha256:9309998227f50ddf88a1ddac3fda80a053cce4d30f2016a94ffa2c04c7871c21
             env:
               HOST: octobot.exelent.click
     service:
