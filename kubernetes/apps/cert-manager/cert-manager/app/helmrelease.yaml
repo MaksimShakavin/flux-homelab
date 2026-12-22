@@ -20,5 +20,9 @@ spec:
         enabled: true
     webhook:
       replicaCount: 2
+      livenessProbe:
+        timeoutSeconds: 5
+      readinessProbe:
+        timeoutSeconds: 5
       podDisruptionBudget:
         enabled: true

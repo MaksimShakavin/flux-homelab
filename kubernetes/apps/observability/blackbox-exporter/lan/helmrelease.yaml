@@ -32,6 +32,10 @@ spec:
           timeout: 5s
           tcp:
             preferred_ip_protocol: ip4
+    livenessProbe:
+      timeoutSeconds: 5
+    readinessProbe:
+      timeoutSeconds: 5
     serviceMonitor:
       enabled: true
       selfMonitor:
