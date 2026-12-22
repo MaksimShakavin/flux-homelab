@@ -25,7 +25,7 @@ spec:
       engineImagePodLivenessProbeTimeout: 15
       engineImagePodLivenessProbeFailureThreshold: 5
       instanceManagerPodLivenessProbeTimeout: 30
-      orphanAutoDeletion: true
+      orphanResourceAutoDeletion: replica-data;instance
       defaultLonghornStaticStorageClass: longhorn
       nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
       nodeDrainPolicy: block-for-eviction-if-contains-last-replica
