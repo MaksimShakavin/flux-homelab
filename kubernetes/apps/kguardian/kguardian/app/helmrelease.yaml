@@ -20,12 +20,11 @@ spec:
       resources:
         limits:
           memory: 2Gi
-      # Cap per-pod rows so a pod seeing many external IPs (qbittorrent's
-      # peer swarm) can't balloon pod_traffic and time out retention. Only
-      # prunes external/unresolved peers; in-cluster flows are never cut.
+      # qbittorrent's peer swarm; only external/unresolved rows are pruned
       traffic:
         retention:
-          maxRowsPerPod: 50000
+          maxRowsPerPod: 2000
+          intervalSeconds: 300
     database:
       persistence:
         storageClassName: longhorn
