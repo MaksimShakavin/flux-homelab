@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: golift/notifiarr
-              tag: 0.10@sha256:b10846c169a5cc09eb16b920fc4a6688e003bf30ca245aaa5292b50e8cb99782
+              tag: 0.11@sha256:bcf321334dd59581d8343b5423ae7b5006fe2f2dee41f7d272652313767c8fca
             env:
               PUID: 1000
               PGID: 1000
