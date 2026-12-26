@@ -19,7 +19,7 @@ spec:
           app:
             image: &image
               repository: mirror.gcr.io/freikin/dawarich
-              tag: 1.25.0@sha256:fdab10079b4cb8f2eacbcf1f929e0b5070d7a2ee9f8e03c1e1465fcc4be2dd85
+              tag: 1.26.4@sha256:6c74f72f8739360f1df153febeb0b9e4151d245d618eaedbc5225d467d578742
             # Image ENTRYPOINT is bare `bundle exec` with no CMD; the web service's
             # entrypoint script runs migrations then `exec bundle exec "$@"`.
             command: ["web-entrypoint.sh"]
