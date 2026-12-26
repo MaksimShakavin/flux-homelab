@@ -20,7 +20,7 @@ spec:
             image:
               # renovate: datasource=docker depName=ghcr.io/duelion/homebox-companion
               repository: ghcr.io/duelion/homebox-companion
-              tag: 3.2.2@sha256:5bc324f5db2bc96f8b516b10ee5b1477044e8e721e39f6c2627911e31f09827a
+              tag: 3.3.0@sha256:c61f491ed2c9bef3cd8e80f272f740915c10adbb61edbf525370236c1a372215
             env:
               TZ: Europe/Warsaw
               HBC_HOMEBOX_URL: http://homebox.default.svc.cluster.local:7745
