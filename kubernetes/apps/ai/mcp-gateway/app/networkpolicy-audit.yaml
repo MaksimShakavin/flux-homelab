@@ -1,0 +1,44 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: default
+spec:
+  podSelector:
+    matchLabels:
+      app: virtualmcpserver
+      toolhive-name: default
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-internal
+      ports:
+        - protocol: TCP
+          port: 4483
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: kguardian
+spec:
+  podSelector:
+    matchLabels:
+      app: mcpremoteproxy
+      toolhive-name: kguardian
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: virtualmcpserver
+              toolhive-name: default
+      ports:
+        - protocol: TCP
+          port: 8080

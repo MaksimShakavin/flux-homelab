@@ -7,3 +7,4 @@ resources:
   - ./helmrelease.yaml
   - ./hpa.yaml
   - ./ocirepository.yaml
+  - ./networkpolicy-audit.yaml

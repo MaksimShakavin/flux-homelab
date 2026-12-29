@@ -1,0 +1,85 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: securo-backend
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/controller: backend
+      app.kubernetes.io/instance: securo
+      app.kubernetes.io/name: securo
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-external
+        # the frontend's nginx proxies /api/ to BACKEND_URL
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/controller: frontend
+              app.kubernetes.io/instance: securo
+      ports:
+        - protocol: TCP
+          port: 8000
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: securo-frontend
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/controller: frontend
+      app.kubernetes.io/instance: securo
+      app.kubernetes.io/name: securo
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-external
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: securo-mcp-server
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/controller: mcp-server
+      app.kubernetes.io/instance: securo
+      app.kubernetes.io/name: securo
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        # the toolhive remote proxy fronts this server for external MCP clients;
+        # backend and worker reach it as AGENTS_BUILTIN_MCP_URL when agents run
+        - podSelector:
+            matchLabels:
+              app: mcpremoteproxy
+              toolhive-name: securo
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/controller: backend
+              app.kubernetes.io/instance: securo
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/controller: worker
+              app.kubernetes.io/instance: securo
+      ports:
+        - protocol: TCP
+          port: 8765

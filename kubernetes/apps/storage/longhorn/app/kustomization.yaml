@@ -8,4 +8,5 @@ resources:
   - ./local.yaml
   - ./httproute.yaml
   - ./networkpolicy.yaml
+  - ./networkpolicy-audit.yaml
   - ./ocirepository.yaml

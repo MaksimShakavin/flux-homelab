@@ -9,3 +9,4 @@ resources:
   - ./litellmproxy.yaml
   - ./models.yaml
   - ./servicemonitor.yaml
+  - ./networkpolicy-audit.yaml

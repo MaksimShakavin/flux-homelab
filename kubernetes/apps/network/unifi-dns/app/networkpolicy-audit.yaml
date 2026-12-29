@@ -1,0 +1,26 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: unifi-dns
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: unifi-dns
+      app.kubernetes.io/name: external-dns
+  policyTypes:
+    - Ingress
+  ingress:
+    # the ServiceMonitor scrapes both the controller and the webhook sidecar
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+      ports:
+        - protocol: TCP
+          port: 7979
+        - protocol: TCP
+          port: 8080

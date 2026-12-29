@@ -9,6 +9,7 @@ resources:
   - ./hpa.yaml
   - ./ocirepository.yaml
   - ./resourceclaimtemplate.yaml
+  - ./networkpolicy-audit.yaml
 configMapGenerator:
   - name: immich-config-tpl
     files:

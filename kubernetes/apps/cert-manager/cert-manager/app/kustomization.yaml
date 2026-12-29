@@ -9,3 +9,4 @@ resources:
   - ./helmrelease.yaml
   - ./ocirepository.yaml
   - ./prometheusrule.yaml
+  - ./networkpolicy-audit.yaml

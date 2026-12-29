@@ -1,0 +1,62 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: robusta-runner
+spec:
+  podSelector:
+    matchLabels:
+      app: robusta-runner
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        # kubewatch posts cluster events to /api/handle
+        - podSelector:
+            matchLabels:
+              app: robusta-forwarder
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+      ports:
+        - protocol: TCP
+          port: 5000
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: robusta-forwarder
+spec:
+  podSelector:
+    matchLabels:
+      app: robusta-forwarder
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+      ports:
+        - protocol: TCP
+          port: 2112
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: robusta-holmes
+spec:
+  podSelector:
+    matchLabels:
+      app: holmes
+  policyTypes:
+    - Ingress
+  ingress:
+    # the runner delegates investigations to holmes
+    - from:
+        - podSelector:
+            matchLabels:
+              app: robusta-runner
+      ports:
+        - protocol: TCP
+          port: 5050

@@ -1,0 +1,44 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: sonarr
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: sonarr
+      app.kubernetes.io/name: sonarr
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-internal
+        # homepage sonarr widget; seerr and agregarr read/push requests; notifiarr
+        # polls the API; prowlarr full-syncs indexers in; the rutracker-pipeline
+        # job asks for redownloads of unregistered torrents
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: homepage
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: seerr
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: agregarr
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: notifiarr
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prowlarr
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: rutracker-pipeline
+      ports:
+        - protocol: TCP
+          port: 80

@@ -7,3 +7,4 @@ resources:
   - ./grafana.yaml
   - ./mutatingadmissionpolicy.yaml
   - ./servicemonitor.yaml
+  - ./networkpolicy-audit.yaml

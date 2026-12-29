@@ -1,0 +1,44 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: plex
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: plex
+      app.kubernetes.io/name: plex
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-external
+        # homepage plex widget, tautulli stats, seerr library sync,
+        # notifiarr DN_PLEX_URL, agregarr plex.default.svc:32400
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: homepage
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: tautulli
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: seerr
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: notifiarr
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: agregarr
+        # LAN players reach the LoadBalancer IP directly and externalTrafficPolicy
+        # Local preserves their client IP, so they arrive as VLAN 10 addresses
+        - ipBlock:
+            cidr: 192.168.10.0/24
+      ports:
+        - protocol: TCP
+          port: 32400

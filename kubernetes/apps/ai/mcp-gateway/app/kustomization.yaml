@@ -9,3 +9,4 @@ resources:
   - ./virtualmcpserver.yaml
   - ./mcpremoteproxy-kguardian.yaml
   - ./httproute.yaml
+  - ./networkpolicy-audit.yaml

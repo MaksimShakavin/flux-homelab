@@ -5,3 +5,4 @@ kind: Kustomization
 namespace: ai
 resources:
   - ./mcpserver.yaml
+  - ./networkpolicy-audit.yaml

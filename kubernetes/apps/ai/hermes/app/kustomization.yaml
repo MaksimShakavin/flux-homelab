@@ -7,6 +7,7 @@ resources:
   - ./helmrelease.yaml
   - ./ocirepository.yaml
   - ./virtualkey.yaml
+  - ./networkpolicy-audit.yaml
 configMapGenerator:
   - name: hermes-config
     files:

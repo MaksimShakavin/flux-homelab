@@ -1,0 +1,45 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: kubesearch-mcp
+spec:
+  # the MCPServer workload itself; only its toolhive proxy talks to it
+  podSelector:
+    matchLabels:
+      app: kubesearch-mcp
+      toolhive-name: kubesearch-mcp
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: mcpserver
+              toolhive-name: kubesearch-mcp
+      ports:
+        - protocol: TCP
+          port: 3000
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  # the operator-created toolhive proxy deployment, same name as the StatefulSet
+  name: kubesearch-mcp-proxy
+spec:
+  podSelector:
+    matchLabels:
+      app: mcpserver
+      toolhive-name: kubesearch-mcp
+  policyTypes:
+    - Ingress
+  ingress:
+    # the only client is the virtual MCP gateway aggregating this group
+    - from:
+        - podSelector:
+            matchLabels:
+              app: virtualmcpserver
+              toolhive-name: default
+      ports:
+        - protocol: TCP
+          port: 8080

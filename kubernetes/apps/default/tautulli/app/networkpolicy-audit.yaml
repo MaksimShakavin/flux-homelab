@@ -1,0 +1,30 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: tautulli
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: tautulli
+      app.kubernetes.io/name: tautulli
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-internal
+        # homepage tautulli widget; agregarr pulls play stats
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: homepage
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: agregarr
+      ports:
+        - protocol: TCP
+          port: 80

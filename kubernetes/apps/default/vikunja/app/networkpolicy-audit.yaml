@@ -1,0 +1,28 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: vikunja
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: vikunja
+      app.kubernetes.io/name: vikunja
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-external
+        # the vikunja-mcp server pod calls the API as VIKUNJA_URL
+        - podSelector:
+            matchLabels:
+              app: vikunja-mcp
+              toolhive-name: vikunja-mcp
+      ports:
+        - protocol: TCP
+          port: 3456

@@ -1,0 +1,30 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: seerr
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: seerr
+      app.kubernetes.io/name: seerr
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-external
+        # homepage overseerr widget; agregarr's "Seerr requests" list
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: homepage
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: agregarr
+      ports:
+        - protocol: TCP
+          port: 80

@@ -5,4 +5,5 @@ kind: Kustomization
 resources:
   - ./fluentbit-loglevel.yaml
   - ./helmrelease.yaml
+  - ./networkpolicy-audit.yaml
   - ./ocirepository.yaml

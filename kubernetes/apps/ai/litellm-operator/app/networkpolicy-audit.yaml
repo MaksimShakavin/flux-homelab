@@ -1,0 +1,17 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: litellm-operator
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: litellm-operator
+      app.kubernetes.io/name: litellm-operator
+  policyTypes:
+    - Ingress
+  ingress:
+    # admission webhook: the apiserver calls it from host IPs
+    - ports:
+        - protocol: TCP
+          port: 9443

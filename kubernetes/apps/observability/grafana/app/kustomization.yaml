@@ -8,6 +8,7 @@ resources:
   - ./grafanadashboard.yaml
   - ./helmrelease.yaml
   - ./ocirepository.yaml
+  - ./networkpolicy-audit.yaml
 configMapGenerator:
   - name: grafana-dashboard-pohulanka
     files:

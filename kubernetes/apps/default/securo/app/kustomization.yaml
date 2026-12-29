@@ -7,3 +7,4 @@ resources:
   - ./fluentbit-loglevel.yaml
   - ./helmrelease.yaml
   - ./ocirepository.yaml
+  - ./networkpolicy-audit.yaml

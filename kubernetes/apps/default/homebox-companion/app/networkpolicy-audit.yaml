@@ -1,0 +1,23 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: homebox-companion
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: homebox-companion
+      app.kubernetes.io/name: homebox-companion
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-internal
+      ports:
+        - protocol: TCP
+          port: 8000

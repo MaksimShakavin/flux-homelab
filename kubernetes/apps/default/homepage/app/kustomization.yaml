@@ -9,3 +9,4 @@ resources:
   - ./helmrelease.yaml
   - ./rbac.yaml
   - ./ocirepository.yaml
+  - ./networkpolicy-audit.yaml

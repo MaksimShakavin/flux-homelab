@@ -1,0 +1,35 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: homebox
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: homebox
+      app.kubernetes.io/name: homebox
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-internal
+        # homepage widget, server-side
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: homepage
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: homebox-companion
+        # stdio MCP container (not the proxy) makes the API calls
+        - podSelector:
+            matchLabels:
+              app: homebox-mcp
+              toolhive-name: homebox-mcp
+      ports:
+        - protocol: TCP
+          port: 7745

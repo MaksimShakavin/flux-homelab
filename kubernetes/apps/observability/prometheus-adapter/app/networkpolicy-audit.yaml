@@ -1,0 +1,17 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: prometheus-adapter
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: prometheus-adapter
+      app.kubernetes.io/instance: prometheus-adapter
+  policyTypes:
+    - Ingress
+  ingress:
+    # v1beta1.external.metrics.k8s.io APIService: the apiserver calls it from host IPs
+    - ports:
+        - protocol: TCP
+          port: 6443

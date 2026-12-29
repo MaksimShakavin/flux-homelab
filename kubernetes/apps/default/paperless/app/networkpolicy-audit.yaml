@@ -1,0 +1,28 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: paperless
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: paperless
+      app.kubernetes.io/name: paperless
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-external
+        # homepage's paperlessngx widget polls the service directly
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: homepage
+              app.kubernetes.io/name: homepage
+      ports:
+        - protocol: TCP
+          port: 8000

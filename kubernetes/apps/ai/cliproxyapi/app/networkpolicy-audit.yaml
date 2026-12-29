@@ -1,0 +1,22 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: cliproxyapi
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: cliproxyapi
+      app.kubernetes.io/name: cliproxyapi
+  policyTypes:
+    - Ingress
+  ingress:
+    # only consumer: the LiteLLMModel apiBase http://cliproxyapi.ai.svc:8317/v1
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: litellm
+              app.kubernetes.io/name: litellm
+      ports:
+        - protocol: TCP
+          port: 8317

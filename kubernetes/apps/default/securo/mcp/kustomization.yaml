@@ -7,3 +7,4 @@ resources:
   - ./externalsecret.yaml
   - ./mcpexternalauthconfig.yaml
   - ./mcpremoteproxy.yaml
+  - ./networkpolicy-audit.yaml

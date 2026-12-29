@@ -10,3 +10,4 @@ resources:
   - ./helmrelease.yaml
   - ./observability.yaml
   - ./ocirepository.yaml
+  - ./networkpolicy-audit.yaml

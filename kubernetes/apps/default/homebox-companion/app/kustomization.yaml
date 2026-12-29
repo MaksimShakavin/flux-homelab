@@ -6,3 +6,4 @@ resources:
   - ./litellmvirtualkey.yaml
   - ./ocirepository.yaml
   - ./helmrelease.yaml
+  - ./networkpolicy-audit.yaml

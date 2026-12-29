@@ -1,0 +1,34 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: ghostfolio
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: ghostfolio
+      app.kubernetes.io/name: ghostfolio
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-external
+        # homepage widget, server-side
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: homepage
+        # Webhook generator minting homepage's bearer (homepage/app/ghostfolio-token.yaml)
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: external-secrets
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: external-secrets
+      ports:
+        - protocol: TCP
+          port: 3333

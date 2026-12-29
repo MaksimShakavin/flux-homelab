@@ -1,0 +1,25 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: securo
+spec:
+  podSelector:
+    matchLabels:
+      app: mcpremoteproxy
+      app.kubernetes.io/instance: securo
+      toolhive-name: securo
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        # hermes is the only configured client of this MCP endpoint
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ai
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: hermes
+      ports:
+        - protocol: TCP
+          port: 8080

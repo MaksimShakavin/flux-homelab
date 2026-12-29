@@ -1,0 +1,66 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: litellm
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: litellm
+      app.kubernetes.io/name: litellm
+  policyTypes:
+    - Ingress
+  ingress:
+    # /metrics is served on the proxy port, so prometheus shares this rule
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-internal
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+        # the operator reconciles models/virtual keys over the proxy's admin API
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: litellm-operator
+              app.kubernetes.io/name: litellm-operator
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: hermes
+              app.kubernetes.io/name: hermes
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: default
+          podSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/instance
+                operator: In
+                values: [karakeep, paperless, homebox-companion]
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kritika
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: kritika
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kguardian
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: kguardian-llm-bridge
+        # robusta's HolmesGPT (OPENAI_API_BASE)
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability
+          podSelector:
+            matchLabels:
+              app: holmes
+      ports:
+        - protocol: TCP
+          port: 4000
