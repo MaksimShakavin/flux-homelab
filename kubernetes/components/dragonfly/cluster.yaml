@@ -17,6 +17,8 @@ spec:
     - --maxmemory=$(MAX_MEMORY)Mi
     - --proactor_threads=${DRAGONFLY_THREADS:=1}
     - --cluster_mode=emulated
+    # Bull/BullMQ/Sidekiq/kombu Lua touches keys not declared in KEYS[], rejected under emulated cluster mode
+    - --default_lua_flags=allow-undeclared-keys
   resources:
     requests:
       cpu: 50m
