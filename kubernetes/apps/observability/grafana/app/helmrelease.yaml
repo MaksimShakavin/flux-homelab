@@ -14,3 +14,7 @@ spec:
       enabled: true
     serviceMonitor:
       enabled: true
+    livenessProbe:
+      timeoutSeconds: 5
+    readinessProbe:
+      timeoutSeconds: 5
