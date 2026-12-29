@@ -5,6 +5,4 @@ kind: Component
 resources:
   - ./cluster.yaml
   - ./podmonitor.yaml
-  - ./networkpolicy-prometheus-metrics.yaml
-  - ./networkpolicy-client.yaml
-  - ./networkpolicy-operator.yaml
+  - ./networkpolicy.yaml

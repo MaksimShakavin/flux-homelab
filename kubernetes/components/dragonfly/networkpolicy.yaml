@@ -1,0 +1,47 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: dragonfly-${APP}-access
+spec:
+  podSelector:
+    matchLabels:
+      app: dragonfly-${APP}
+      app.kubernetes.io/name: dragonfly
+      app.kubernetes.io/part-of: dragonfly
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ${APP_NAMESPACE}
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: ${APP}
+      ports:
+        - protocol: TCP
+          port: 6379
+    # the operator polls the admin port for readiness/master election; without this
+    # the pod is isolated before the operator creates its own base netpol, deadlocking
+    # the Dragonfly at ResourcesCreated
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: database
+          podSelector:
+            matchLabels:
+              control-plane: controller-manager
+      ports:
+        - protocol: TCP
+          port: 9999
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+      ports:
+        - protocol: TCP
+          port: 9999

@@ -8,7 +8,7 @@ patches:
   # vMCP pod is labelled by VirtualMCPServer name, not ${APP}; match toolhive-name
   - target:
       kind: NetworkPolicy
-      name: dragonfly-.*-client
+      name: dragonfly-.*-access
     patch: |
       - op: replace
         path: /spec/ingress/0/from/0/podSelector/matchLabels
