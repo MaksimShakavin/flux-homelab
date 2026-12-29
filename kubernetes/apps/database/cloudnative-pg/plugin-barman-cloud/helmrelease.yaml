@@ -19,3 +19,7 @@ spec:
       retries: 3
   uninstall:
     keepHistory: false
+  values:
+    # single Recreate replica; a missed lease renewal under node load made it exit
+    additionalArgs:
+      - --leader-elect=false
