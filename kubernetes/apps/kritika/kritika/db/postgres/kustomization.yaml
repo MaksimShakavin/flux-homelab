@@ -31,20 +31,8 @@ patches:
               - /usr/lib/postgresql/18/lib
             extension_control_path:
               - /usr/share/postgresql/18/
-      # Brand-new cluster: nothing to recover yet, so initdb instead of recovery.
-      # The owner password comes from 1Password (postgres-kritika-owner), shared
-      # with the app-namespace uri secrets, so CNPG does not auto-generate one.
-      # After the first backup lands, remove this block to restore DR auto-restore
-      # (recovery). Keep the owner password stable in 1Password so a recovered
-      # cluster's owner creds still match the uri secrets.
-      - op: remove
-        path: /spec/bootstrap/recovery
-      - op: remove
-        path: /spec/externalClusters
+      # owner password from 1Password (postgres-kritika-owner), shared with the app-namespace uri secrets
       - op: add
-        path: /spec/bootstrap/initdb
+        path: /spec/bootstrap/recovery/secret
         value:
-          database: kritika
-          owner: kritika
-          secret:
-            name: postgres-kritika-owner
+          name: postgres-kritika-owner
