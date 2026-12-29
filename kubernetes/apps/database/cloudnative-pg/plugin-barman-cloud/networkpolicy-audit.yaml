@@ -1,0 +1,20 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: plugin-barman-cloud
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: plugin-barman-cloud
+      app.kubernetes.io/name: plugin-barman-cloud
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: cloudnative-pg
+      ports:
+        - protocol: TCP
+          port: 9090
