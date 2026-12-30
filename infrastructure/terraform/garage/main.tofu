@@ -19,7 +19,7 @@ terraform {
     # Terraform-registry-only provider; host-qualified so OpenTofu resolves it.
     garage = {
       source  = "registry.terraform.io/arsolitt/garagehq"
-      version = "1.3.1"
+      version = "1.3.2"
     }
     http = {
       source = "hashicorp/http"
