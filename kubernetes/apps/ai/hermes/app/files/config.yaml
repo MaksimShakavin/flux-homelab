@@ -31,6 +31,8 @@ mcp_servers:
     url: http://mcp-homebox-mcp-proxy.default.svc.cluster.local:8080/mcp
   vikunja:
     url: http://mcp-vikunja-mcp-proxy.default.svc.cluster.local:8080/mcp
+  kitchenowl:
+    url: http://mcp-kitchenowl-mcp-remote-proxy.default.svc.cluster.local:8080/mcp
 
 gateway:
   platforms:

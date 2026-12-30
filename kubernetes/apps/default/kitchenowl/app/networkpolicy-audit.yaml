@@ -1,0 +1,28 @@
+---
+apiVersion: kguardian.dev/v1alpha1
+kind: AuditNetworkPolicy
+metadata:
+  name: kitchenowl
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: kitchenowl
+      app.kubernetes.io/name: kitchenowl
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: network
+          podSelector:
+            matchLabels:
+              gateway.envoyproxy.io/owning-gateway-name: envoy-external
+        # the toolhive remote proxy fronts the built-in /mcp endpoint
+        - podSelector:
+            matchLabels:
+              app: mcpremoteproxy
+              toolhive-name: kitchenowl-mcp
+      ports:
+        - protocol: TCP
+          port: 8080

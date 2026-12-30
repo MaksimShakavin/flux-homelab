@@ -1,0 +1,11 @@
+---
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPExternalAuthConfig
+metadata:
+  name: kitchenowl-bearer
+spec:
+  type: bearerToken
+  bearerToken:
+    tokenSecretRef:
+      name: kitchenowl-mcp-token
+      key: token

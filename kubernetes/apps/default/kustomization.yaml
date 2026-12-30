@@ -21,6 +21,7 @@ resources:
   - ./sonarr/ks.yaml
   - ./seerr/ks.yaml
   - ./mealie/ks.yaml
+  - ./kitchenowl/ks.yaml
   - ./paperless/ks.yaml
   - ./plex/ks.yaml
   - ./tautulli/ks.yaml

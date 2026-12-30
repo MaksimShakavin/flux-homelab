@@ -132,6 +132,12 @@ module "secret_vikunja" {
   item   = "vikunja"
 }
 
+module "secret_kitchenowl" {
+  source = "github.com/bjw-s/terraform-1password-item?ref=main"
+  vault  = "homelab"
+  item   = "kitchenowl"
+}
+
 provider "authentik" {
   url   = "https://sso.exelent.click"
   token = module.secret_authentik.fields["AUTHENTIK_TOKEN"]

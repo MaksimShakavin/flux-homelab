@@ -240,6 +240,22 @@ module "oauth2-vikunja" {
   redirect_uris      = ["https://vikunja.exelent.click/auth/openid/authentik"]
 }
 
+module "oauth2-kitchenowl" {
+  source             = "./oauth2_application"
+  name               = "KitchenOwl"
+  icon_url           = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/kitchenowl.svg"
+  launch_url         = "https://kitchenowl.exelent.click"
+  description        = "Groceries and meal planning"
+  newtab             = true
+  group              = "Selfhosted"
+  auth_groups        = [authentik_group.users.id]
+  authorization_flow = resource.authentik_flow.provider-authorization-implicit-consent.uuid
+  invalidation_flow  = data.authentik_flow.default-provider-invalidation-flow.id
+  client_id          = module.secret_kitchenowl.fields["OIDC_CLIENT_ID"]
+  client_secret      = module.secret_kitchenowl.fields["OIDC_CLIENT_SECRET"]
+  redirect_uris      = ["https://kitchenowl.exelent.click/signin/redirect", "kitchenowl:/signin/redirect"]
+}
+
 module "oauth2-mcp-gateway" {
   source             = "./oauth2_application"
   name               = "MCP Gateway"
