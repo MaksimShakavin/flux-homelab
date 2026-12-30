@@ -1,6 +1,6 @@
 services:
   node-red-homekit:
-    image: nrchkb/node-red-homekit:4.0.12@sha256:f222012048cf9824fb73efd96c77756992a8e48cad8ca0b4588ea8c2fbc2ffc7
+    image: nrchkb/node-red-homekit:6.0.0@sha256:449937bc5de2a5fa05f4e5b8ac63f0e01a03bf7d64445ef963e7476259c4ad2b
     restart: unless-stopped
     # HomeKit (HAP/mDNS) needs the host network to be discoverable by the Home app.
     network_mode: host
