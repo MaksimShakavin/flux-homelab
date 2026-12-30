@@ -46,9 +46,6 @@ spec:
       kind: Cluster
       failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'False')
       current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
-    - apiVersion: kguardian.dev/v1alpha1
-      kind: AuditNetworkPolicy
-      current: "true"
   interval: 1h
   path: ./kubernetes/apps/default/dawarich/db/postgres
   prune: true

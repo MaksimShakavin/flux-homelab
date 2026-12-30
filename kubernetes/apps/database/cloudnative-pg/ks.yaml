@@ -38,7 +38,3 @@ spec:
       name: plugin-barman-cloud
       namespace: database
   wait: true
-  healthCheckExprs:
-    - apiVersion: kguardian.dev/v1alpha1
-      kind: AuditNetworkPolicy
-      current: "true"
