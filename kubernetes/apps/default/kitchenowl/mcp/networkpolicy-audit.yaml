@@ -2,22 +2,22 @@
 apiVersion: kguardian.dev/v1alpha1
 kind: AuditNetworkPolicy
 metadata:
-  name: kitchenowl-mcp
+  name: kitchenowl
 spec:
   podSelector:
     matchLabels:
       app: mcpremoteproxy
-      app.kubernetes.io/instance: kitchenowl-mcp
-      toolhive-name: kitchenowl-mcp
+      app.kubernetes.io/instance: kitchenowl
+      toolhive-name: kitchenowl
   policyTypes:
     - Ingress
   ingress:
     - from:
-        # hermes is the only configured client of this MCP endpoint
-        - namespaceSelector:
+        - podSelector:
             matchLabels:
-              kubernetes.io/metadata.name: ai
-          podSelector:
+              app: virtualmcpserver
+              toolhive-name: default
+        - podSelector:
             matchLabels:
               app.kubernetes.io/name: hermes
       ports:

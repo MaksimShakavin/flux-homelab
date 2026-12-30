@@ -19,10 +19,13 @@ spec:
             matchLabels:
               gateway.envoyproxy.io/owning-gateway-name: envoy-external
         # the toolhive remote proxy fronts the built-in /mcp endpoint
-        - podSelector:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ai
+          podSelector:
             matchLabels:
               app: mcpremoteproxy
-              toolhive-name: kitchenowl-mcp
+              toolhive-name: kitchenowl
       ports:
         - protocol: TCP
           port: 8080

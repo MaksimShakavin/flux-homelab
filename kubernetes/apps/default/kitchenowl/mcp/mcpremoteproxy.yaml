@@ -2,8 +2,7 @@
 apiVersion: toolhive.stacklok.dev/v1beta1
 kind: MCPRemoteProxy
 metadata:
-  # toolhive names the Deployment after this; "kitchenowl" would collide with the app
-  name: kitchenowl-mcp
+  name: kitchenowl
 spec:
   remoteUrl: http://kitchenowl.default.svc.cluster.local:8080/mcp
   transport: streamable-http
@@ -11,3 +10,5 @@ spec:
   allowPrivateEndpoint: true
   externalAuthConfigRef:
     name: kitchenowl-bearer
+  groupRef:
+    name: default

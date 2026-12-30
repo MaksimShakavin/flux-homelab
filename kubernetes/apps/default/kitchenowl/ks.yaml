@@ -42,5 +42,6 @@ spec:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
-  targetNamespace: default
+  # the MCPGroup behind the gateway only takes members from its own namespace
+  targetNamespace: ai
   wait: false
