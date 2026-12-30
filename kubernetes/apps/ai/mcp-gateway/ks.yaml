@@ -48,6 +48,9 @@ spec:
       kind: VirtualMCPServer
       failed: status.phase != 'Ready'
       current: status.phase == 'Ready'
+    - apiVersion: kguardian.dev/v1alpha1
+      kind: AuditNetworkPolicy
+      current: "true"
   path: ./kubernetes/apps/ai/mcp-gateway/app
   postBuild:
     substituteFrom:

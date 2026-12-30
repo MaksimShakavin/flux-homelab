@@ -14,3 +14,7 @@ spec:
     namespace: flux-system
   targetNamespace: external-secrets
   wait: true
+  healthCheckExprs:
+    - apiVersion: kguardian.dev/v1alpha1
+      kind: AuditNetworkPolicy
+      current: "true"
