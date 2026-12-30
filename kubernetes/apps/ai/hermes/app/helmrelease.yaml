@@ -12,8 +12,7 @@ spec:
   values:
     controllers:
       hermes:
-        # Recreate: a Telegram bot allows only one poller; overlapping pods conflict on getUpdates.
-        strategy: Recreate
+        # Keep the default Recreate strategy: a Telegram bot allows only one poller, overlapping pods conflict on getUpdates.
         annotations:
           reloader.stakater.com/auto: "true"
         initContainers:

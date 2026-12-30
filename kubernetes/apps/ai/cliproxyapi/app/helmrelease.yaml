@@ -12,7 +12,6 @@ spec:
   values:
     controllers:
       cliproxyapi:
-        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         initContainers:

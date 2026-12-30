@@ -12,7 +12,6 @@ spec:
   values:
     controllers:
       homebox-companion:
-        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
