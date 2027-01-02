@@ -18,13 +18,16 @@ spec:
           podSelector:
             matchLabels:
               gateway.envoyproxy.io/owning-gateway-name: envoy-internal
-        # homepage tautulli widget; agregarr pulls play stats
+        # homepage tautulli widget; agregarr and seerr pull play stats
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: homepage
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: agregarr
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: seerr
       ports:
         - protocol: TCP
           port: 80
