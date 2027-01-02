@@ -153,7 +153,7 @@ spec:
           port-watchdog:
             image:
               repository: docker.io/alpine/curl
-              tag: 8.23.0@sha256:8692f68b4ecf2fdbf2b07cf17ba114702cfdceb1b374c9973ca8f0e6ced13d37
+              tag: 8.24.0@sha256:c0385d58fcf456154d1fb1570dcccc4447bd2ca73c4130f2ecb85a37a5af53ac
             command: [ "/bin/sh", "/scripts/port-watchdog.sh" ]
             env:
               TZ: "Europe/Warsaw"
